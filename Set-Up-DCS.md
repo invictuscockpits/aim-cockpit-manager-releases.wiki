@@ -16,7 +16,7 @@ From the manager home page, click the **DCS** icon, then scroll down to the **DC
 
 ![DCS Integration card showing detected DCS variants and install status](images/dcs-setup-button.png)
 
-The card lists every DCS variant the manager detected under your Saved Games folder — **DCS**, **DCS.openbeta**, and **DCS.openalpha** — and shows the install status for each. If a variant you expect to see isn't listed, it means DCS hasn't been launched yet and its Saved Games folder doesn't exist.
+The card lists every DCS variant the manager detected under your Saved Games folder — typically **DCS** and **DCS.openbeta** — and shows the install status for each. If a variant you expect to see isn't listed, it means DCS hasn't been launched yet and its Saved Games folder doesn't exist.
 
 ### 2. Install the integration
 
