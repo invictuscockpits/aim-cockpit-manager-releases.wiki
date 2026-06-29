@@ -43,7 +43,15 @@ Select which F-16C panels will be physically wired to this board. The manager gr
 
 If any of the panels you selected have a physical display (UHF, CMDS) or a caution panel with indicator lights, the wizard asks which SPI channel on this board those devices are wired to. Pick **SPI Channel 1** or **SPI Channel 2** to match your wiring. If you're not wiring displays yet, skip this — you can set it later.
 
-### 6. Save
+### 6. Assign pins to your controls
+
+The wizard's **Pins** step lists every switch, knob, and lamp on the panels you picked. Assign each one to a pin on the board — click **Auto-assign** to fill them in sequentially as a starting point, or set them by hand. Switches and indicators use one GPIO pin (three-position switches and encoders use two); pots use a potentiometer channel (P1–P8).
+
+![The wizard's Pins step with controls assigned to GPIO and ADC pins](images/pin-assign-panel-view.png)
+
+This is also where you plan your wiring. For the full workflow — reviewing the auto-assignment, catching pin conflicts, and exporting a printable pin list to wire from — see [[Assign Controls to Pins]].
+
+### 7. Save
 
 Click **Save**. The manager pushes the configuration to the board and assigns it a static IP on the cockpit network. The board reboots briefly and reappears in the list with a green dot and your chosen name.
 
