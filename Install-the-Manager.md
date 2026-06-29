@@ -12,16 +12,24 @@
 
 Go to the [Releases](../../releases) page and download the latest `AIM-Cockpit-Manager-vX.X.X-Setup.exe`. Pick the most recent version at the top of the list.
 
-### 2. Run the installer
+### 2. Get past the SmartScreen warning
 
-Double-click the downloaded file. The installer is EV code-signed by **Invictus Machine LLC** (the company behind Invictus Cockpit Systems), so Windows opens it without an "Unknown publisher" warning.
+Double-click the downloaded file. Because AIM Cockpit Manager is a newly released app, Windows SmartScreen may show a blue **"Windows protected your PC"** screen. This is normal for new software and **does not** mean anything is wrong.
 
-First it asks how to install. Choose **Install for me only (recommended)** — this installs just for your account and needs no administrator rights, so you won't see a User Account Control prompt. (Install for all users requires admin and isn't needed.)
+![Windows SmartScreen "Windows protected your PC" warning](images/install-smartscreen.png)
 
-![The Select install mode dialog with Install for me only recommended](images/install-mode.png)
+Click **More info**. The **Publisher** line should read **Invictus Machine LLC** — the legal entity behind Invictus Cockpit Systems (the installer is code-signed). Confirm that, then click **Run anyway**.
+
+![SmartScreen More info view showing Publisher Invictus Machine LLC and the Run anyway button](images/install-smartscreen-details.png)
 
 > [!TIP]
-> To confirm the file is genuine before running it, right-click it → **Properties** → **Digital Signatures** — the signer should be listed as **Invictus Machine LLC**. If it isn't signed, re-download it from the [Releases](../../releases) page.
+> If the **Publisher** is blank or anything other than **Invictus Machine LLC**, stop — don't run it. Re-download from the [Releases](../../releases) page. You can also verify the file directly: right-click it → **Properties** → **Digital Signatures**.
+
+### 3. Choose how to install
+
+The installer asks how to install. Choose **Install for me only (recommended)** — this installs just for your account and needs no administrator rights, so you won't see a User Account Control prompt. (Install for all users requires admin and isn't needed.)
+
+![The Select install mode dialog with Install for me only recommended](images/install-mode.png)
 
 ### 3. Complete the installer
 
