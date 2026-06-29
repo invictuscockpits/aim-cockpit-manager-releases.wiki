@@ -28,6 +28,8 @@ The top of the dialog shows the **AIM GHOST JOYSTICKS** status.
 3. Click **Create [N] devices** to create the virtual joystick instances. The number shown matches what the F-16C catalog needs (typically 4).
 4. The status changes to **[N] of [N] devices ready**.
 
+![AIM GHOST JOYSTICKS status reading all devices ready in the BMS keyfile dialog](images/bms-driver-ready.png)
+
 ### If the status shows devices created but count is wrong
 
 - If you see fewer devices than needed, click **Create [N] devices** to add the missing ones.
@@ -37,6 +39,8 @@ The top of the dialog shows the **AIM GHOST JOYSTICKS** status.
 ## Check it worked
 
 The status banner should read **[N] of [N] devices ready** with a green border. Open Windows **Settings → Bluetooth & devices → Controllers** (or `joy.cpl` in Run) and you'll see entries named **AIM Ghost Joystick 1**, **AIM Ghost Joystick 2**, and so on — one per virtual device created.
+
+![Windows Game Controllers list showing the AIM Ghost Joystick devices](images/joycpl-ghost-joysticks.png)
 
 ## If something's wrong
 

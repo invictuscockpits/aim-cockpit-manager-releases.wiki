@@ -2,7 +2,9 @@
 
 The Viper Force Transducer Gen 5 (VFT5) is the Invictus USB side-stick controller for F-16C cockpit builds. It measures force applied to the stick rather than physical deflection — you push and the stick stays where it is, just like the real jet.
 
-The VFT5 connects directly over USB and is configured through the manager's **Firmware** and **Profiles** pages. It does not use the AIM cockpit network or PoE — it's an entirely separate USB HID device.
+The VFT5 connects directly over USB and is configured through the manager's **Flight Controls** and **Firmware** pages. It does not use the AIM cockpit network or PoE — it's an entirely separate USB HID device.
+
+![Flight Controls Live force page showing roll/pitch force and the F-16 FLCS actuation presets](images/vft5-live-force.png)
 
 ---
 
@@ -24,6 +26,8 @@ Once connected, the manager detects the stick and unlocks the **Firmware** and *
 3. If a newer version is available, a **Download** button appears. Click it — the manager downloads the `.bin` file from the firmware releases page.
 4. Once downloaded, click **Upload & flash**. The stick reboots into flash mode, receives the new firmware, and reconnects automatically.
 
+![Firmware page with the VFT5 connected and its firmware version shown](images/vft5-firmware-page.png)
+
 The manager checks for new firmware automatically when it launches. You can also trigger a manual check via **Settings → CHECK NOW**.
 
 > [!TIP]
@@ -35,12 +39,18 @@ The manager checks for new firmware automatically when it launches. You can also
 
 The VFT5 accommodates different physical grip types — the grip you attach determines how many buttons and POV hats the stick reports to Windows and your sim.
 
-1. Go to the **Profiles** page in the manager.
+1. Go to **Flight Controls → Profiles** in the manager.
 2. Select your grip from the **Grip** dropdown. The preview line shows how many buttons and POV hats Windows will see for that grip (for example: "joy.cpl will show 7 buttons and 4 POV hats").
 3. Click **Save to device**. The manager sends the mapping to the stick and it reboots automatically.
 4. After the reboot, Windows re-enumerates the stick with the correct button and POV count for your grip.
 
+![Profiles page with the grip and sim-mode selectors and the joy.cpl preview line](images/vft5-profiles-page.png)
+
 You only need to do this once, or when you physically swap to a different grip. The mapping is stored on the stick itself — it persists across power cycles.
+
+The **Flight Controls → Buttons** page shows each grip function and POV hat live, so you can confirm the mapping by pressing buttons on the stick.
+
+![Buttons page showing the live grip button map and POV hats](images/vft5-buttons.png)
 
 ---
 
@@ -53,6 +63,10 @@ The VFT5 appears as a standard HID joystick in DCS and BMS. Assign its axes and 
 **BMS:** Setup → Controllers → find the VFT Gen 5 Controller → bind axes.
 
 The X and Y axes correspond to pitch and roll force. BMS and DCS both treat them as standard joystick axes.
+
+To confirm Windows sees the stick correctly, open `joy.cpl` (Run → `joy.cpl`), select **Viper Force Transducer**, and click **Properties → Test**. You'll see the X/Y axes respond to force and the buttons light as you press them.
+
+![Windows joy.cpl Test panel for the Viper Force Transducer](images/vft5-joycpl.png)
 
 > [!TIP]
 > Set a small deadzone around center in your sim's axis settings — even with clean wiring, a force sensor will have a small amount of resting noise at true zero.

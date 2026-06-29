@@ -31,6 +31,8 @@ On the manager home page, find the **DISPLAY MANAGEMENT** card and click **Setup
 
 In the **3. EXPORT** section at the bottom of the dialog, you'll see the **APPLY BMS DISPLAYS** button and a BMS status line.
 
+![Multi-Display Management dialog with the detected displays, role assignments, and APPLY BMS DISPLAYS button](images/bms-apply-displays.png)
+
 ### 2. Check the status
 
 The status line shows:

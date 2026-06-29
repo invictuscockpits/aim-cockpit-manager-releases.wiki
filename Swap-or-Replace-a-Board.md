@@ -30,7 +30,7 @@ This is useful when a board needs to be exchanged under warranty, or when you're
 3. Select the `.json` file you exported.
 4. The manager pushes the full configuration — name, panels, pin assignments, calibration — to the replacement board.
 
-![Import Config button on a new board's row](images/swap-import-config.png)
+<!-- TODO image: ![Import Config button on a new board's row](images/swap-import-config.png) -->
 
 The board reboots, applies the config, and reappears with the same name as the original. All controls should work exactly as they did on the source board.
 

@@ -16,7 +16,7 @@ Go to the [Releases](../../releases) page and download the latest `AIM-Cockpit-M
 
 Double-click the downloaded file. Windows will show a User Account Control prompt before anything is installed.
 
-![Windows UAC prompt showing Invictus Machine LLC as the verified publisher](images/install-uac-prompt.png)
+<!-- TODO image (capture during a real install): ![Windows UAC prompt showing Invictus Machine LLC as the verified publisher](images/install-uac-prompt.png) -->
 
 The **Verified publisher** line should read **Invictus Machine LLC** — the company behind Invictus Cockpit Systems. If it reads "Unknown publisher" or anything else, stop and contact support before continuing.
 
@@ -26,7 +26,7 @@ Click **Yes** to allow the install.
 
 The installer is straightforward — click through the wizard. It places the manager under `Program Files` and adds a Start Menu entry and an optional desktop shortcut.
 
-![Installer welcome screen](images/install-wizard.png)
+<!-- TODO image (capture during a real install): ![Installer welcome screen](images/install-wizard.png) -->
 
 ### 4. Launch the manager
 
@@ -34,7 +34,7 @@ Open **AIM Cockpit Manager** from the Start Menu or desktop shortcut.
 
 On the very first launch, Windows Defender Firewall may ask whether to allow the app on your network. Click **Allow access** and make sure the **Private networks** box is checked. The manager needs to listen for boards on your cockpit network; if you dismiss or block this prompt, boards won't appear — see [[Troubleshooting]] if that happens.
 
-![Windows Firewall prompt for AIM Cockpit Manager](images/install-firewall-prompt.png)
+<!-- TODO image (capture during a real install): ![Windows Firewall prompt for AIM Cockpit Manager](images/install-firewall-prompt.png) -->
 
 ### 5. Check for updates
 

@@ -42,7 +42,7 @@ Raw pot readings rarely span the full range the sim expects. Calibration tells t
 2. Slowly turn the knob back and forth through its full range of travel several times. The manager watches the incoming values and captures the range automatically — no buttons to click while sweeping.
 3. When the reading looks stable and the bar spans the full range, click **Save**.
 
-![Right-click context menu on a pot showing the Calibrate option, and the calibration dialog with a live bar auto-capturing the range](images/test-calibrate-pot.png)
+<!-- TODO image (needs a wired pot to reproduce the calibration dialog): ![Right-click context menu on a pot showing the Calibrate option, and the calibration dialog with a live bar auto-capturing the range](images/test-calibrate-pot.png) -->
 
 If the result doesn't look right — the bar starts mid-range, or stops short — click **Clear** to discard the captured values and sweep the knob again from scratch.
 

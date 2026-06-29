@@ -30,9 +30,9 @@ From the Network page, click your configured board to expand it, then click the 
 For each control, click the pin field and type the pin number, or use the up/down arrows to select one. The label tells you what type of input it expects — **GPIO** for switches and encoders, **ADC** for pots.
 
 > [!TIP]
-> The **Auto-suggest** button at the top of the panel fills in pin numbers sequentially starting from the first available pin on the board. It's a useful starting point, but take a few minutes to review the result before you commit to it. Think about how the pins group physically on the board header and how that maps to your controls — assigning nearby pins to controls that are close together in the cockpit keeps your harness short and organized. A little planning here pays off every time you need to trace a wire later. A cockpit wired without any thought to grouping can turn into a nightmare very quickly.
+> The **Auto-assign** button at the top of the panel fills in pin numbers sequentially starting from the first available pin on the board (**Fill blanks** assigns only the unassigned controls; **Clear all** resets them). It's a useful starting point, but take a few minutes to review the result before you commit to it. Think about how the pins group physically on the board header and how that maps to your controls — assigning nearby pins to controls that are close together in the cockpit keeps your harness short and organized. A little planning here pays off every time you need to trace a wire later. A cockpit wired without any thought to grouping can turn into a nightmare very quickly.
 
-![Auto-suggest button and resulting pin assignments in the panel view](images/pin-assign-autosuggest.png)
+![Auto-assign button and resulting pin assignments in the panel view](images/pin-assign-autosuggest.png)
 
 ### 3. Check for conflicts
 
@@ -44,9 +44,9 @@ Click **Save** on the panel. The manager pushes the updated pin map to the board
 
 ### 5. Export the pin list
 
-Once a panel is saved, click **Export Pin List**. The manager generates a document listing every control in the panel alongside its assigned pin number and input type — ready to use as a wiring guide.
+Once a panel is saved, click **Export pinout**. The manager generates a document listing every control alongside its assigned pin number and input type — ready to use as a wiring guide.
 
-![Export Pin List button and a sample pin list document](images/pin-assign-export.png)
+![Export pinout button and a sample pin list document](images/pin-assign-export.png)
 
 > [!TIP]
 > **Print it or save it somewhere permanent.** A complete pin list for every panel in your cockpit is one of the most valuable reference documents you can keep. Six months after the wiring is done and the cockpit is buttoned up, you will not remember which pin that one FLCS switch is on — but if you have the exported sheet, you'll find it in seconds. Keep a folder (physical or digital) with a pin list for every board in your cockpit. It will save you enormous headaches when you need to troubleshoot, add a panel, or re-wire anything.

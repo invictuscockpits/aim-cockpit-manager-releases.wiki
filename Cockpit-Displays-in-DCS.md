@@ -51,7 +51,9 @@ You only need to assign the roles you're actually wiring up. Unassigned roles ar
 
 ### 4. Fine-tune the position (optional)
 
-Once a monitor is assigned to a role, the **CALIBRATE** button for that role becomes active. Click it to open the calibration popup, where you can nudge the viewport left, right, up, or down (in pixels) and adjust the scale percentage. A live preview overlay appears on the assigned monitor so you can see the result in real time.
+Once a monitor is assigned to a role, the **CALIBRATE** button for that role becomes active. Click it to open the calibration popup, where you can nudge the viewport left, right, up, or down (X/Y offset, in pixels) and adjust the scale percentage. The **STEP SIZE** toggle switches between 1 px and 10 px nudges. Click **SHOW ALIGNMENT CROSSHAIR** to place a crosshair marker on the assigned monitor so you can line the viewport up with the display's physical bezel.
+
+![Calibration popup with X/Y offset, scale, and Show alignment crosshair](images/mfd-calibrate.png)
 
 > [!TIP]
 > In some instances the exported window from DCS may be smaller than you expected, leading to your desktop image appearing on the edges.  If that creates a problem, set your wallpayer to a plain black background.
@@ -70,7 +72,7 @@ Open DCS World and go to **Options → System**.
 2. Set **Monitors** to **AIM MFDs**.
 3. Click **Apply** and restart DCS.
 
-![DCS Options → System showing AIM MFDs in the Monitors dropdown](images/dcs-monitor-options.png)
+<!-- TODO image (capture inside DCS): ![DCS Options → System showing AIM MFDs in the Monitors dropdown](images/dcs-monitor-options.png) -->
 
 > [!IMPORTANT]
 > You must do this step every time you change which monitors are assigned — DCS won't pick up a new layout file until you select it in Options and restart.

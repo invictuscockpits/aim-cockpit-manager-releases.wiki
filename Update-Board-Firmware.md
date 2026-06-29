@@ -18,6 +18,11 @@
 
 Click the **Firmware** icon in the manager sidebar.
 
+![Firmware page with the target dropdown and the drop area for a .bin file](images/firmware-page.png)
+
+> [!NOTE]
+> The Firmware page is shared with the [[VFT5 Side-Stick]] — the target dropdown lists the Viper Force Transducer alongside any connected panel boards. Pick the panel board you want to update.
+
 ### 2. Select the target board
 
 At the top of the page, use the dropdown to select the panel board you want to update. Each connected board appears as:

@@ -40,7 +40,7 @@ Start DCS World and load into the F-16C. The integration activates automatically
 
 Back in the manager, the DCS Integration card should show **Connected**. If you're sitting on the DCS main menu rather than in a cockpit it may show **Waiting** — that's normal; it connects once you're in an aircraft.
 
-![DCS Integration card showing Connected status](images/dcs-connected.png)
+<!-- TODO image (Connected status is a planned manager feature — not yet available): ![DCS Integration card showing Connected status](images/dcs-connected.png) -->
 
 ## Check it worked
 

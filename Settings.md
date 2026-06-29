@@ -2,6 +2,8 @@
 
 The Settings page controls how the manager behaves — interaction timing, sim connection, display preferences, and software updates. All settings take effect immediately and persist automatically. There is no Apply button.
 
+![The Settings page showing the Interaction and Simulator sections](images/settings-page.png)
+
 Each section has a **Reset section** button that restores just that section to defaults. **Reset all to defaults** at the bottom restores everything.
 
 ---
