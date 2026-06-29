@@ -10,18 +10,6 @@
 
 ---
 
-## Load the keyfile in the BMS Launcher
-
-1. Open the **Falcon BMS Launcher**.
-2. Click **Controllers**.
-3. Click **LOAD**. Navigate to `[BMS install]\User\Config\` and select `Invictus AIM F-16.key`.
-4. Click **SAVE** to make BMS remember this keyfile for future sessions.
-
-> [!TIP]
-> After loading, you can verify the bindings under the **Advanced** tab — search for any cockpit panel callback to confirm it's mapped to an AIM Ghost Joystick device and button number.
-
----
-
 ## Critical: how to launch BMS
 
 > [!IMPORTANT]
@@ -30,6 +18,22 @@
 > If you launch BMS with a Setup override, the BMS launcher overwrites your custom keyfile and regenerates it from its own defaults — your cockpit panel bindings stop working. Cockpit lights and instruments (which come from shared memory) will still function, which can make it look like everything is fine when the inputs are actually broken.
 >
 > Use "Launch without any Setup override" every time. This is the only launch mode that respects the keyfile you loaded.
+
+---
+
+## Load the keyfile in BMS
+
+Loading through the BMS Launcher's Controllers setup can be unreliable. The more dependable method is to load from inside BMS itself after launching:
+
+1. Launch BMS using **"Launch without any Setup override."**
+2. Once BMS is running, go to **Setup → Controllers**.
+3. Click **Load** and navigate to `[BMS install]\User\Config\`.
+4. Select **Invictus AIM F-16.key** and confirm.
+
+As long as you always launch without a Setup override, BMS remembers this keyfile — you only need to load it once (or again after re-exporting).
+
+> [!TIP]
+> After loading, you can verify the bindings in the same Controllers screen — search for any cockpit panel callback to confirm it's mapped to an AIM Ghost Joystick device and button number.
 
 ---
 
