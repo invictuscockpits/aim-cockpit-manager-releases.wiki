@@ -6,7 +6,7 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 
 ## Board won't appear on the Network page
 
-- Confirm the PoE switch provides **802.3at** power — standard 802.3af switches do not supply enough power for AIM boards.
+- Confirm the PoE switch provides **802.3at** power. AIM boards require 802.3at — they are not compatible with 802.3af-only switches.
 - Check the switch link light for the port the board is plugged into. No link light = cable or port issue.
 - Confirm the PC's cockpit network adapter has the correct static IP (`192.168.100.1`). Use the manager's **Fix it for me** button on the Network page if the adapter isn't configured yet. See [[Set Up the Cockpit Network]].
 - Power-cycle the board — hold until the link light returns, then wait 10–15 seconds for the board to boot and announce itself.

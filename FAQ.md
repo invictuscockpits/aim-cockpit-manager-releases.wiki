@@ -58,7 +58,7 @@ Yes. Hall sensors wire the same way as pots (3.3V supply, signal to P1–P8, GND
 
 **What PoE switch do I need?**
 
-Any **IEEE 802.3at** (PoE+) managed or unmanaged switch works. Standard 802.3af (PoE) does not provide enough power per port for AIM boards. See [[What You Need]].
+Any **IEEE 802.3at** (PoE+) managed or unmanaged switch works. AIM boards require 802.3at — they are not compatible with 802.3af-only switches. See [[What You Need]].
 
 ---
 

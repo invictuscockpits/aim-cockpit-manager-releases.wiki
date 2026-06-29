@@ -12,7 +12,7 @@ Before you install the manager or plug anything in, make sure you have everythin
 
 ## Network gear
 
-- **An IEEE 802.3at PoE switch** — sometimes labeled "PoE+" or "802.3at." Your boards draw power from the Ethernet cable; a standard switch without PoE, or one that only supports the older 802.3af standard, will not power them. An unmanaged switch is fine; you do not need managed VLANs or QoS.
+- **An IEEE 802.3at PoE switch** — sometimes labeled "PoE+" or "802.3at." Your boards draw power from the Ethernet cable. AIM boards require 802.3at — they are not compatible with 802.3af-only switches. An unmanaged switch is fine; you do not need managed VLANs or QoS.
 - **Standard Cat5e or Cat6 patch cables** — one per board, run from the board to the PoE switch. Length limit is 100 m (328 ft) per Ethernet spec.
 
 > [!TIP]
@@ -23,7 +23,7 @@ Before you install the manager or plug anything in, make sure you have everythin
 Install whichever you plan to use before running through the sim setup steps.
 
 - **DCS World 2.9 or newer** — the manager installs the integration automatically; you don't need to edit any files by hand.
-- **Falcon BMS 4.37 or newer** — fully supported as of manager v1.1.0. BMS 4.38+ is recommended for cockpit displays (RTTRemote is more reliable on the newer build).
+- **Falcon BMS 4.37 or newer** — fully supported as of manager v1.1.0. BMS 4.38+ is recommended for cockpit displays (RTTClient is more reliable on the newer build).
 
 ## Invictus AIM hardware
 
