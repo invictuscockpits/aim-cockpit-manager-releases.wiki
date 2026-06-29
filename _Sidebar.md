@@ -34,6 +34,7 @@
 - [[Update Board Firmware]]
 
 ## Reference & Help
+- [[Settings]]
 - [[Board Pin Reference]]
 - [[Troubleshooting]]
 - [[FAQ]]
