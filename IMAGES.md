@@ -28,13 +28,15 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `settings-page.png`
 - `dcs-setup-dialog.png`, `dcs-setup-button.png` (= DCS Integration dialog, Installed)
 - `bms-driver-ready.png`, `bms-keyfile-dialog.png` (= Export to BMS dialog, 4 of 4 devices ready)
+- **VFT5 (captured with a real stick connected, 2026-06-28):** `vft5-firmware-page.png` / `firmware-page.png` (Connected, fw 1.0.0), `vft5-live-force.png` (Live force gauges + F-16 FLCS actuation presets), `vft5-profiles-page.png` (grip = Warthog, sim = DCS, "joy.cpl will show 7 buttons and 4 POV hats"), `vft5-buttons.png` (live grip button map + 4 POV hats)
 
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
 - `mfd-detected-displays.png`, `mfd-assign-roles.png`, `display-management-card.png` — the **Multi-Display Management dialog would not open** in the automated session (the one dialog that's a separate top-level window; opened 0 windows). Capture manually, or crop `display-management-card` from `home-overview.png`.
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
 - `dcs-monitor-options.png`, `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png`, `rttclient-tray.png`, `install-uac-prompt.png`, `install-wizard.png`, `install-firewall-prompt.png`, `joycpl-ghost-joysticks.png`, `vft5-joycpl.png` — **OS dialogs / in-sim screens**, capture live during real use.
-- `vft5-firmware-page.png`, `vft5-profiles-page.png`, `firmware-page.png`, `firmware-flashing.png` — Firmware/Profiles pages (Firmware page is reachable; a connected VFT5 is needed for the populated states).
+- `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
+- `vft5-joycpl.png`, `joycpl-ghost-joysticks.png` — Windows joy.cpl test panels (OS dialog; capture manually).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 
 > Note: the firmware (`Right Aft Console`) and pin-assign captures used the **`all` preset** of `mock_boards.py`, which announces this machine's two registered board UUIDs so they show green/configured. The wizard captures used `+ Add board`.
