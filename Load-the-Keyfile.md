@@ -34,6 +34,8 @@ Loading through the BMS Launcher's Controllers setup can be unreliable. The more
 
 As long as you always launch without applying overrides, BMS remembers this keyfile — you only need to load it once (or again after re-exporting).
 
+![BMS Setup → Controllers with the Invictus AIM F-16 keyfile loaded and the Load button](images/bms-controllers-load.png)
+
 > [!TIP]
 > After loading, you can verify the bindings in the same Controllers screen — search for any cockpit panel callback to confirm it's mapped to an AIM Ghost Joystick device and button number.
 

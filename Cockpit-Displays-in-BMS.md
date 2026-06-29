@@ -13,7 +13,7 @@ BMS can export its cockpit displays as real-time textures (RTT). Two separate to
 
 **RTTClient** (`RTTClient64.exe`) runs on the **same PC as BMS** and renders the exported cockpit textures into windows on your secondary monitors. This is what the manager sets up.
 
-**RTTRemote** is a separate feature for streaming cockpit displays **over a local network to a different computer**. The manager does not configure RTTRemote — if you're using it, your network streaming settings in `RTTClient.ini` are left untouched.
+**RTT Server** is a separate feature for streaming cockpit displays **over a local network to a different computer**. The manager does not configure RTT Server — if you use it, your network-export settings are left untouched. (Both tools live in the `Tools\RTTRemote\` folder.)
 
 For RTTClient to work, three things must be in place:
 
@@ -48,7 +48,7 @@ The **APPLY BMS DISPLAYS** button is only enabled when RTTClient is found.
 
 Click **APPLY BMS DISPLAYS**. The manager:
 
-- Writes the display position entries into `[BMS install]\Tools\RTTRemote\RTTClient.ini` for each assigned role. Your RTTRemote network settings in the same file are left untouched.
+- Writes the display position entries into `[BMS install]\Tools\RTTRemote\RTTClient.ini` for each assigned role. Any RTT Server (network export) settings you've configured are left untouched.
 - Enables RTT texture export by writing `g_bExportRTTTextures 1` to `Falcon BMS User.cfg`.
 
 > [!NOTE]
