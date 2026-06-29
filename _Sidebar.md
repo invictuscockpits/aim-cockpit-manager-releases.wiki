@@ -23,7 +23,7 @@
 
 ## Physical Outputs
 - [[Indicator and Caution Lights]]
-- [[UHF and CMDS Displays]]
+
 
 ## VFT5 Side-Stick
 - [[VFT5 Side-Stick]]
