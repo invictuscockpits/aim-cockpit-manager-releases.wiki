@@ -14,7 +14,7 @@ Your boards and the manager talk to each other on a private subnet — `192.168.
 
 The manager checks your network configuration when it launches. If it detects that the cockpit adapter doesn't have the right IP, it shows an alert on the **Network** page.
 
-<!-- TODO image (needs an unconfigured cockpit adapter to reproduce): ![Network page alert showing "Cockpit network not reachable" with a Fix button](images/network-fix-banner.png) -->
+![Network page alert "AIM network not configured" with an adapter picker and a Fix button](images/network-fix-banner.png)
 
 1. Click the adapter name in the alert to confirm it's your cockpit adapter (not your internet connection).
 2. Click **Fix** — the manager will ask for administrator permission (one UAC prompt), add `192.168.100.1` to that adapter, and verify the change.

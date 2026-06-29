@@ -36,7 +36,8 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
-- `display-management-card.png` — the card on the home page; crop from `home-overview.png` (the dialog itself is now captured — see above).
+- `display-management-card.png` — cropped from `home-overview.png` (done).
+- `network-fix-banner.png` — **captured 2026-06-28** (user removed 192.168.100.1; banner reads "AIM network not configured", with adapter picker + Fix button).
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
 - `dcs-monitor-options.png`, `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png`, `rttclient-tray.png`, `install-uac-prompt.png`, `install-wizard.png`, `install-firewall-prompt.png`, `joycpl-ghost-joysticks.png`, `vft5-joycpl.png` — **OS dialogs / in-sim screens**, capture live during real use.
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
