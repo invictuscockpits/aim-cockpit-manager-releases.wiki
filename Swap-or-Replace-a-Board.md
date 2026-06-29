@@ -25,12 +25,12 @@ This is useful when a board needs to be exchanged under warranty, or when you're
 
 ## Import the config onto the replacement board
 
-1. Click the replacement board (the one showing **NEW** or **UNCONFIGURED**).
-2. Click **Import Config** instead of going through the wizard.
-3. Select the `.json` file you exported.
-4. The manager pushes the full configuration — name, panels, pin assignments, calibration — to the replacement board.
+1. Click the replacement board (the one showing **NEW** or **UNCONFIGURED**), then click **Register** to open the setup wizard.
+2. On the wizard's first step (**Identity**), click **Import config from file…** instead of filling in the fields by hand.
+3. Select the `.json` file you exported. The wizard fills in the name, panels, pin assignments, and calibration from the file.
+4. Click through to the **Review** step and **Save & Upload** to push the full configuration to the replacement board.
 
-<!-- TODO image: ![Import Config button on a new board's row](images/swap-import-config.png) -->
+![The board wizard Identity step with the Import config from file button](images/swap-import-config.png)
 
 The board reboots, applies the config, and reappears with the same name as the original. All controls should work exactly as they did on the source board.
 

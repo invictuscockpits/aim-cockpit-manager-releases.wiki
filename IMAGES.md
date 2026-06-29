@@ -32,6 +32,8 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - **Windows joy.cpl (captured 2026-06-28):** `joycpl-ghost-joysticks.png` (Game Controllers list: AIM Ghost Joystick 1–4 + Viper Force Transducer, all OK), `vft5-joycpl.png` (VFT5 Test panel: X/Y axes, 7 buttons, POV hat)
 - **Multi-Display Management dialog (captured 2026-06-28, user opened it + added a 2nd monitor):** `mfd-detected-displays.png`, `bms-apply-displays.png`, `display-management-dialog.png` — full dialog (2 detected displays: NOVATEK primary + an 800×600 second monitor; 5 role dropdowns; APPLY DCS/BMS; launch-without-override warning). `mfd-assign-roles.png` — same dialog with Left MFD assigned to the 2nd display and its CALIBRATE active. `mfd-calibrate.png` — the CALIBRATE popup (X/Y offset, scale, step size, SHOW ALIGNMENT CROSSHAIR). The assignment was reverted afterward (never applied to DCS/BMS).
 
+- **Captured 2026-06-28 (user staged DCS + a pot):** `test-calibrate-pot.png` (pot calibration dialog), `dcs-monitor-options.png` (DCS Options → System with Monitors = AIM MFDs), `swap-import-config.png` (wizard Identity step with **Import config from file…** — the real import entry point; the Swap page text was corrected to match).
+
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
 - `display-management-card.png` — the card on the home page; crop from `home-overview.png` (the dialog itself is now captured — see above).
