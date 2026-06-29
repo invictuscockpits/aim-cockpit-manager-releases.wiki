@@ -39,7 +39,8 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `display-management-card.png` — cropped from `home-overview.png` (done).
 - `network-fix-banner.png` — **captured 2026-06-28** (user removed 192.168.100.1; banner reads "AIM network not configured", with adapter picker + Fix button).
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
-- `dcs-monitor-options.png`, `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png`, `rttclient-tray.png`, `install-uac-prompt.png`, `install-wizard.png`, `install-firewall-prompt.png`, `joycpl-ghost-joysticks.png`, `vft5-joycpl.png` — **OS dialogs / in-sim screens**, capture live during real use.
+- **Install flow (captured/produced 2026-06-28, user reinstalled):** `install-mode.png` (real — Select install mode, "Install for me only") and `install-wizard.png` (real — Select Destination, per-user path) are genuine captures. `install-firewall-prompt.png` is an **accurate SVG reproduction** (rendered to PNG via headless Chrome; validated against a real Windows firewall dialog) — the real prompt can't be re-triggered because the firewall rule for the manager's exe path already exists. There is **no** `install-uac-prompt` — the installer is per-user (`PrivilegesRequired=lowest`) and EV-signed, so the manager install shows no UAC; that step was removed from the Install page.
+- Still need live capture: `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png` (BMS launcher / in-sim), `rttclient-tray.png` (RTTClient tray).
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 
