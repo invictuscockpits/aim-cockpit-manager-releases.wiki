@@ -41,7 +41,9 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
 - **Install flow (captured/produced 2026-06-28, user reinstalled):** `install-mode.png` (real — Select install mode, "Install for me only") and `install-wizard.png` (real — Select Destination, per-user path) are genuine captures. `install-firewall-prompt.png` is an **accurate SVG reproduction** (rendered to PNG via headless Chrome; validated against a real Windows firewall dialog) — the real prompt can't be re-triggered because the firewall rule for the manager's exe path already exists. There is **no** `install-uac-prompt` — the installer is per-user (`PrivilegesRequired=lowest`) and EV-signed, so the manager install shows no UAC; that step was removed from the Install page.
 - `bms-launch-without-override.png` — **captured 2026-06-28** (real BMS launcher, "Launch without applying overrides" ticked). The launcher formerly known as the FalconBMS Alternative Launcher is now the default BMS launcher; the wiki wording was updated from "Launch without any Setup override" to the launcher's actual label "Launch without applying overrides".
-- Still need live capture: `bms-controllers-load.png`, `bms-axis-assign.png` (in-sim Controllers screen), `rttclient-tray.png` (RTTClient tray).
+- `bms-controllers-load.png` — **captured 2026-06-28** (in-sim Setup → Controllers, Invictus AIM F-16 keyfile loaded).
+- `bms-axis-assign.png` — **captured 2026-06-28** (BMS launcher AXIS ASSIGN tab; axes are assigned there, not in the keyfile — Assign-Axes-in-BMS page updated to match).
+- Still need live capture: `rttclient-tray.png` (RTTClient system-tray icon).
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 

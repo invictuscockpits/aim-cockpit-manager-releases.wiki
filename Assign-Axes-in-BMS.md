@@ -2,24 +2,26 @@
 
 Volume knobs, trim wheels, and other continuously-variable controls appear as **axes** on the AIM Ghost Joystick devices. Unlike buttons, BMS doesn't automatically bind axes from the keyfile — you assign each one once in BMS's controller setup.
 
+Axes are assigned in the **BMS launcher's AXIS ASSIGN tab**, not in the keyfile.
+
 ## Before you begin
 
-- The keyfile is loaded and BMS is running. See [[Load the Keyfile]].
+- The AIM Ghost Joystick driver is installed and your devices are created. See [[Install the Virtual-Joystick Driver]].
 - You have the **control map export** open for reference — it lists every analog control, which AIM Ghost Joystick device it's on, and which axis number it uses. To generate it, open **Setup BMS keyfile** in the manager and click **Export control map**.
 
 ## Steps
 
-1. In BMS, go to **Setup → Controllers**.
-2. Select the AIM Ghost Joystick device from the device list.
-3. Locate the BMS function you want to bind (e.g., "AUDIO ICS Volume").
-4. Move the physical control on your cockpit panel — the axis column highlights the active axis.
-5. Click the BMS function and confirm the binding.
-6. Repeat for each analog control.
+1. Open the **BMS launcher** and click the **AXIS ASSIGN** tab.
+2. Pick the sub-tab for the axis you're assigning — **Flight Controls & Avionics** for stick/throttle/rudder/trim, or **ICP, Radios, Audio & Altimeter** for the AIM volume and brightness axes.
+3. Find the BMS function you want (e.g., an audio volume), then move the matching physical control on your cockpit panel — the launcher detects the AIM Ghost Joystick axis and fills it in. (Use the control map export to know which device/axis each control is on.)
+4. Repeat for each analog control.
 
-Once assigned, axis bindings are saved as part of your BMS setup. You only need to redo this if you re-export the keyfile with a different axis allocation, or if your setup files are reset.
+![BMS launcher AXIS ASSIGN tab with flight-control and avionics axes](images/bms-axis-assign.png)
+
+Once assigned, the launcher saves your axis bindings. You only need to redo this if your setup files are reset.
 
 > [!NOTE]
-> The control map export includes an "Axis" column for every analog control. Print it and keep it at your bench — it saves time hunting for axes in BMS's controller list.
+> The control map export includes an "Axis" column for every analog control. Print it and keep it at your bench — it saves time matching each physical control to the right AIM Ghost Joystick axis.
 
 ---
 
