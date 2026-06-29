@@ -32,11 +32,23 @@ If you already have other tools hooked into `Export.lua` (such as other export s
 > [!NOTE]
 > If the card shows **Update available** rather than **Install**, a newer version of the integration is bundled with this version of the manager. Click **Update** to replace the older files — the process is identical to a fresh install.
 
-### 3. Launch DCS
+### 3. Check the DCS install folder
+
+The card also shows your **DCS install folder** — where DCS World and its aircraft modules are installed. This is separate from the Saved Games folder above, and the manager needs it to apply aircraft display fixes such as the F-16C RWR display patch (see [[Cockpit Displays in DCS]]).
+
+The manager finds this automatically for most setups, **including DCS installed on a different drive from your Saved Games folder**. When it's found, the path shows in green:
+
+![DCS install folder detected, shown in green](images/dcs-install-folder.png)
+
+If DCS is installed somewhere unusual and the manager can't find it, the path turns into a yellow warning. Click **Set folder…** and choose your main DCS folder — the one that contains the `Mods` and `bin` folders. The manager remembers it for next time.
+
+![DCS install folder not found, with a Set folder button](images/dcs-install-folder-missing.png)
+
+### 4. Launch DCS
 
 Start DCS World and load into the F-16C. The integration activates automatically — no in-game steps required.
 
-### 4. Confirm the connection
+### 5. Confirm the connection
 
 Back in the manager, the DCS Integration card should show **Connected**. If you're sitting on the DCS main menu rather than in a cockpit it may show **Waiting** — that's normal; it connects once you're in an aircraft.
 
@@ -54,6 +66,7 @@ Flip a switch on your cockpit panel. The corresponding switch in DCS should move
 | Status shows "Installed" but never "Connected" | Make sure DCS is running and you're loaded into a mission, not sitting on the main menu. |
 | Controls reach the manager but nothing happens in DCS | Confirm you're in the F-16C — the integration is aircraft-specific. Other aircraft are not yet supported. |
 | A switch moves in the manager live view but not in DCS | The control may not be simulated in DCS. Hover the control in the manager — the tooltip will say if it's not modeled. |
+| The RWR display fix says no F-16C module was found | Your DCS may be installed on a different drive. In the DCS Integration card, click **Set folder…** and choose your main DCS folder (the one with `Mods` and `bin`). |
 
 ---
 
