@@ -5,7 +5,7 @@
 ## Before you begin
 
 - At least one panel has pins assigned. See [[Assign Controls to Pins]].
-- Your controls are physically wired to the board. See [[Wiring Your Switches, Knobs, and Pots]].
+- Your controls are physically wired to the board.
 
 ---
 
@@ -55,7 +55,7 @@ If the result doesn't look right — the bar starts mid-range, or stops short �
 
 ### A switch doesn't respond
 
-1. **Check the pin assignment.** In the panel view, confirm the control is assigned to the correct GPIO pin number. See [[Board Pin Reference]] for the physical pin layout.
+1. **Check the pin assignment.** In the panel view, confirm the control is assigned to the correct GPIO pin number.
 2. **Check the wiring.** With the board powered, use a multimeter in continuity mode across the switch terminals to confirm it's switching. Then confirm the wire from the GPIO pin goes all the way back to the board header — no broken joints.
 3. **Try a neighboring pin.** Temporarily assign the control to an adjacent pin and bridge that pin to GND with a wire. If the manager responds, the original pin is fine and the issue is in the wiring to that pin. If it still doesn't respond, the pin may be damaged — try a different one.
 

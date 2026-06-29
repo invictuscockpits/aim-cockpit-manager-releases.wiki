@@ -57,7 +57,7 @@ Work through each panel assigned to this board. Export a pin list for each one b
 
 ## Wire your controls
 
-With your pin lists in hand, head to [[Wiring Your Switches, Knobs, and Pots]] for the physical wiring patterns for each control type.
+With your pin lists in hand, wire each control to its assigned pin: switches and indicators use one GPIO pin (the other leg to **GND** — no pull-up resistor needed), rotary encoders use two GPIO pins plus GND, and pots use a potentiometer channel with **3.3V** and GND on the outer legs and the wiper to the channel. **Never feed 5V into a pot channel — it will damage the board.** All board headers use JST PH connectors. See the [[FAQ]] for common wiring questions.
 
 ## Check it worked
 
@@ -67,8 +67,6 @@ If a control doesn't respond, the two most common causes are a wrong pin number 
 
 ## Pin numbering reference
 
-For the full GPIO and ADC pin map for your board, see [[Board Pin Reference]].
-
 | Board | GPIO pins | Pot channels |
 |---|---|---|
 | Sidewinder | 1–46 | P1–P8 |
@@ -76,4 +74,4 @@ For the full GPIO and ADC pin map for your board, see [[Board Pin Reference]].
 
 ---
 
-**Next:** [[Wiring Your Switches, Knobs, and Pots]]
+**Next:** [[Test and Calibrate]]

@@ -7,7 +7,6 @@
 - [[Set Up the Cockpit Network]]
 - [[Add Your First Board]]
 - [[Assign Controls to Pins]]
-- [[Wiring Your Switches, Knobs, and Pots]]
 - [[Test and Calibrate]]
 - [[Swap or Replace a Board]]
 
@@ -35,7 +34,6 @@
 
 ## Reference & Help
 - [[Settings]]
-- [[Board Pin Reference]]
 - [[Troubleshooting]]
 - [[FAQ]]
 - [[Glossary]]

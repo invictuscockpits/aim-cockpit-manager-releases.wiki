@@ -40,13 +40,13 @@ No. The Phoenix has 16 GPIO pins and 8 I²C channels, but no potentiometer/ADC c
 
 **Can I use 5V for potentiometers?**
 
-No — use the board's **3.3V** supply pin for pots. Feeding 5V into a potentiometer channel will damage the board. See [[Wiring Your Switches, Knobs, and Pots]].
+No — use the board's **3.3V** supply pin for pots. Feeding 5V into a potentiometer channel will damage the board.
 
 ---
 
 **Do I need pull-up resistors for switches?**
 
-No. The board's GPIO pins have internal pull-ups enabled, and the headers have series resistors on the GPIO lines. Wire switches directly — no external components needed. See [[Wiring Your Switches, Knobs, and Pots]].
+No. The board's GPIO pins have internal pull-ups enabled, and the headers have series resistors on the GPIO lines. Wire switches directly — no external components needed.
 
 ---
 

@@ -76,7 +76,7 @@ The HCMS-2973 supports daisy-chaining (DOUT → DIN of the next chip) for longer
 
 If both UHF and CMDS panels are assigned to the same SPI channel, they share the bus. The firmware uses **chip select** lines to address each device independently. Each panel gets its own CS line from the board header.
 
-Check your Sidewinder's SPI channel header pinout in [[Board Pin Reference]] for the available CLK, MOSI, and CS pin locations.
+Wire each display's CLK, MOSI, and CS to the Sidewinder's SPI channel header; each device on the channel gets its own CS line.
 
 ---
 
@@ -100,4 +100,4 @@ For BMS, the same displays update from shared memory — UHF channel/freq and CM
 
 ---
 
-**See also:** [[Indicator and Caution Lights]], [[Assign Controls to Pins]], [[Update Board Firmware]], [[Board Pin Reference]]
+**See also:** [[Indicator and Caution Lights]], [[Assign Controls to Pins]], [[Update Board Firmware]]

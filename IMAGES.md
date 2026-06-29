@@ -130,15 +130,6 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 | `hw-phoenix-board.png` | 🔧 | Photo of a Phoenix board | Product photo |
 | `hw-poe-switch.png` | 🔧 | A small 802.3at PoE switch | Optional |
 
-### Wiring Your Switches, Knobs, and Pots
-| File | Type | What it shows | Notes |
-|---|---|---|---|
-| `wiring-switch.png` | ✏️ | Switch → GPIO + GND diagram (replaces/supplements the ASCII art) | Diagram |
-| `wiring-3pos.png` | ✏️ | 3-position switch → 2 GPIO + common GND | Diagram |
-| `wiring-encoder.png` | ✏️ | Encoder A/B/common wiring | Diagram |
-| `wiring-pot.png` | ✏️ | Pot 3.3V / wiper / GND wiring | Diagram |
-| `wiring-jst-ph.png` | 🔧 | A crimped JST PH connector / header | Optional photo |
-
 ### Install the Virtual-Joystick Driver
 | File | Type | What it shows | Notes |
 |---|---|---|---|
@@ -199,11 +190,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 |---|---|---|---|
 | `settings-page.png` | 📷 | The Settings page (full, or one shot per section) | Any time |
 
-### Board Pin Reference
-| File | Type | What it shows | Notes |
-|---|---|---|---|
-| `sidewinder-headers.png` | 🔧/✏️ | Sidewinder with headers labeled (GPIO, P1–P8, SPI, I²C, backlight) | Annotated photo or diagram |
-| `phoenix-headers.png` | 🔧/✏️ | Phoenix with headers labeled | Annotated photo or diagram |
+> Note: the **Wiring Your Switches, Knobs, and Pots** and **Board Pin Reference** pages were removed (redundant / overly verbose, 2026-06-29). Their image rows (wiring diagrams, header photos) are dropped accordingly.
 
 ---
 
