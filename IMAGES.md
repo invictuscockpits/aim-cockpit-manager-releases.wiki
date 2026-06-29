@@ -90,13 +90,14 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
 | `test-live-view.png` | 📷 | ✅ | Live panel view: switch states + pot position bars | Live/Test view of a panel (real hardware ideal so values are real) |
-| `test-calibrate-pot.png` | 📷 | ✅ | Right-click → **Calibrate** context menu + the calibration dialog with the live auto-capturing bar | Right-click a pot in live view, open Calibrate |
+| `test-calibrate-pot.png` | 📷 | ✅ | Pot calibration dialog incl. the **Reverse direction** toggle + Raw min/max/Current/Span readout (re-captured 2026-06-29 after adding the toggle) | Right-click a pot in live view → **Calibrate range** |
 
 ### Swap or Replace a Board
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
 | `swap-export-config.png` | 📷 | ✅ | **Export Config** button on a configured board's detail panel | Configured board detail view |
 | `swap-import-config.png` | 📷 | ✅ | **Import Config** button on a NEW board's row | NEW/UNCONFIGURED board |
+| `network-recently-deleted.png` | 📷 | ✅ | Recently Deleted dialog: a soft-deleted board with **Restore** + **Empty trash** | Network page → delete a board → click **Recently deleted** (captured 2026-06-29) |
 
 ### Set Up DCS
 | File | Type | Status | What it shows | Capture conditions |

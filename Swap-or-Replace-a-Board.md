@@ -54,6 +54,12 @@ If a board is permanently gone and you want to remove it from the manager's boar
 1. Click the board on the Network page.
 2. Click **Delete**. The manager will ask you to confirm before removing it.
 
+### Recover a board you removed
+
+Removing a board is **reversible** — it goes to a "Recently deleted" bin rather than being erased. If you delete the wrong board or change your mind, open the **Network** page and click **Recently deleted** at the bottom of the board list, then **Restore**. The board comes back with its name, pin assignments, and panel layout intact (and a connected board re-links itself on its next check-in). The same dialog has an **Empty trash** button to clear removed boards permanently when you're sure.
+
+![The Recently deleted dialog listing a removed board with Restore and Empty trash](images/network-recently-deleted.png)
+
 > [!NOTE]
 > Removing a board from the manager doesn't reset the board itself. If you plug the old board back in, it will reappear as a new board — you can then import a saved config onto it. See [Export the config from the source board](#export-the-config-from-the-source-board) above for why keeping a config backup is a good habit.
 

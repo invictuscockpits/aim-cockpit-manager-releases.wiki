@@ -42,12 +42,12 @@ Raw pot readings rarely span the full range the sim expects. Calibration tells t
 2. Slowly turn the knob back and forth through its full range of travel several times. The manager watches the incoming values and captures the range automatically — no buttons to click while sweeping.
 3. When the reading looks stable and the bar spans the full range, click **Save**.
 
-![Pot calibration dialog showing Raw min / Raw max / Current / Span as the knob is swept](images/test-calibrate-pot.png)
+![Pot calibration dialog with the Reverse direction toggle, showing Raw min / Raw max / Current / Span as the knob is swept](images/test-calibrate-pot.png)
 
 If the result doesn't look right — the bar starts mid-range, or stops short — click **Clear** to discard the captured values and sweep the knob again from scratch.
 
 > [!TIP]
-> If the pot reads backwards (turning clockwise decreases the value instead of increasing it), swap the 3.3V and GND wires on the pot.
+> If the pot reads backwards (turning clockwise decreases the value instead of increasing it), tick **Reverse direction** in the calibration dialog. It flips the pot's travel instantly — no rewiring and no reboot — and any range you've already calibrated is flipped to match. (If you'd rather fix it in hardware, swapping the pot's 3.3V and GND wires does the same thing.)
 
 ---
 
