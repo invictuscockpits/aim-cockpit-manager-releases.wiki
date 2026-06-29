@@ -72,7 +72,7 @@ Open DCS World and go to **Options → System**.
 2. Set **Monitors** to **AIM MFDs**.
 3. Click **Apply** and restart DCS.
 
-<!-- TODO image (capture inside DCS): ![DCS Options → System showing AIM MFDs in the Monitors dropdown](images/dcs-monitor-options.png) -->
+![DCS Options → System showing AIM MFDs in the Monitors dropdown](images/dcs-monitor-options.png)
 
 > [!IMPORTANT]
 > You must do this step every time you change which monitors are assigned — DCS won't pick up a new layout file until you select it in Options and restart.
