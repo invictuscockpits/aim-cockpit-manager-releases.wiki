@@ -1,0 +1,95 @@
+# FAQ
+
+---
+
+**Do I need AIM boards to use DCS with my cockpit panels?**
+
+Yes — AIM boards are how your physical switches, knobs, and pots connect to the manager. The manager receives input from the boards over the cockpit network and translates it to DCS commands.
+
+---
+
+**Do I need AIM boards for BMS?**
+
+Yes. In addition to the boards, BMS also requires the AIM Ghost Joystick virtual driver, which the manager installs. See [[Install the Virtual-Joystick Driver]].
+
+---
+
+**Does the manager work with other simulators?**
+
+Not currently. DCS World and Falcon BMS are the supported sims. MSFS, X-Plane, and others are planned for future releases.
+
+---
+
+**How many boards can I connect?**
+
+There's no hard limit imposed by the software. Practical limits come from your PoE switch port count and the 192.168.100.0/24 subnet (up to 253 devices). Most F-16C builds use 4–8 Sidewinder and Phoenix boards.
+
+---
+
+**Can I mix Sidewinder and Phoenix boards?**
+
+Yes. Each board is configured independently. Panels are assigned to whichever board they're physically wired to — the mix is entirely up to you.
+
+---
+
+**Does the Phoenix board support potentiometers?**
+
+No. The Phoenix has 16 GPIO pins and 8 I²C channels, but no potentiometer/ADC channels. Use a Sidewinder board for any panel that needs analog inputs. See [[What You Need]].
+
+---
+
+**Can I use 5V for potentiometers?**
+
+No — use the board's **3.3V** supply pin for pots. Feeding 5V into a potentiometer channel will damage the board. See [[Wiring Your Switches, Knobs, and Pots]].
+
+---
+
+**Do I need pull-up resistors for switches?**
+
+No. The board's GPIO pins have internal pull-ups enabled, and the headers have series resistors on the GPIO lines. Wire switches directly — no external components needed. See [[Wiring Your Switches, Knobs, and Pots]].
+
+---
+
+**Can I use Hall-effect sensors instead of potentiometers?**
+
+Yes. Hall sensors wire the same way as pots (3.3V supply, signal to P1–P8, GND return) and are calibrated the same way. See [[Test and Calibrate]].
+
+---
+
+**What PoE switch do I need?**
+
+Any **IEEE 802.3at** (PoE+) managed or unmanaged switch works. Standard 802.3af (PoE) does not provide enough power per port for AIM boards. See [[What You Need]].
+
+---
+
+**The manager says the DCS integration is "Installed" but cockpit lights don't work. Why?**
+
+The DCS integration handles communication between DCS and the manager — it needs to be installed for anything to work. But cockpit lights and displays also need physical output hardware (indicator LEDs, caution panel, displays) wired to your boards, firmware v2.2.0+, and the correct panel assignments in the board wizard. See [[Indicator and Caution Lights]] and [[UHF and CMDS Displays]].
+
+---
+
+**Why do all three AIM Ghost Joysticks have the same name in Windows?**
+
+They share the same USB vendor/product ID, so Windows shows the same name for all three. They have distinct internal identifiers that BMS uses to tell them apart. You don't need to rename them — the keyfile references them correctly. See [[Install the Virtual-Joystick Driver]].
+
+---
+
+**I launched BMS and my cockpit controls stopped working. What happened?**
+
+BMS was launched with a Setup override, which regenerated the keyfile and overwrote your bindings. Always use **"Launch without any Setup override."** Re-export the keyfile from the manager and reload it in BMS to restore bindings. See [[Load the Keyfile]].
+
+---
+
+**Can I use this with the Viper Force Transducer (VFT5) stick?**
+
+Yes — the VFT5 connects separately over USB and has its own setup in the manager's Firmware page. It doesn't require an AIM board. The manager handles both the stick and the panel boards independently.
+
+---
+
+**Can I export a reference of all my cockpit pin assignments?**
+
+Yes. Step 4 of the board wizard has an **Export pinout** button that saves a printable reference. You can also re-run Step 4 at any time on a configured board. Keep these exports somewhere safe — they're invaluable when you need to trace a wire months after the cockpit was built. See [[Assign Controls to Pins]].
+
+---
+
+**See also:** [[Troubleshooting]], [[Glossary]], [[Get Support]]
