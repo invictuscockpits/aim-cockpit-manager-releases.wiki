@@ -43,7 +43,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `bms-launch-without-override.png` — **captured 2026-06-28** (real BMS launcher, "Launch without applying overrides" ticked). The launcher formerly known as the FalconBMS Alternative Launcher is now the default BMS launcher; the wiki wording was updated from "Launch without any Setup override" to the launcher's actual label "Launch without applying overrides".
 - `bms-controllers-load.png` — **captured 2026-06-28** (in-sim Setup → Controllers, Invictus AIM F-16 keyfile loaded).
 - `bms-axis-assign.png` — **captured 2026-06-28** (BMS launcher AXIS ASSIGN tab; axes are assigned there, not in the keyfile — Assign-Axes-in-BMS page updated to match).
-- Still need live capture: `rttclient-tray.png` (RTTClient system-tray icon).
+- `rttclient-tray.png` — **intentionally skipped** (low value; a tray-icon shot). Not referenced by any page.
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 
