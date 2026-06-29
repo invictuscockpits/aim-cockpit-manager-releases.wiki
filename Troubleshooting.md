@@ -25,11 +25,15 @@ The board reboots to apply its new configuration. Wait 15–20 seconds — it wi
 
 ---
 
-## A switch doesn't register in the live view
+## A switch doesn't respond when operated
 
-- Verify the control is assigned to a pin in the pin assignment view. Unassigned controls don't appear in the live view.
-- Check your wiring: switch leg to GPIO pin, other leg to GND. Polarity doesn't matter for switches.
-- The board needs to be saved and rebooted after any pin assignment change.
+Switch states are visible in the **Avionics → Panels** view. The manager reflects the state of your physical panels directly — it is not synced to the sim. When you operate a switch on the panel, the corresponding control in the Panels view should toggle. When you click a switch in the manager, it can trigger an action in the sim.
+
+If a switch doesn't respond when physically operated:
+
+- Confirm the control is assigned to a GPIO pin. Without a pin assignment the board doesn't know which input to listen to. See [[Assign Controls to Pins]].
+- Check your wiring: one switch leg to the GPIO pin, the other to GND. Polarity doesn't matter.
+- The board must be saved and rebooted after any pin assignment change.
 - Try a different GPIO pin — a damaged pin won't respond even with correct wiring.
 
 ---
