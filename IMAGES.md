@@ -30,10 +30,11 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `bms-driver-ready.png`, `bms-keyfile-dialog.png` (= Export to BMS dialog, 4 of 4 devices ready)
 - **VFT5 (captured with a real stick connected, 2026-06-28):** `vft5-firmware-page.png` / `firmware-page.png` (Connected, fw 1.0.0), `vft5-live-force.png` (Live force gauges + F-16 FLCS actuation presets), `vft5-profiles-page.png` (grip = Warthog, sim = DCS, "joy.cpl will show 7 buttons and 4 POV hats"), `vft5-buttons.png` (live grip button map + 4 POV hats)
 - **Windows joy.cpl (captured 2026-06-28):** `joycpl-ghost-joysticks.png` (Game Controllers list: AIM Ghost Joystick 1–4 + Viper Force Transducer, all OK), `vft5-joycpl.png` (VFT5 Test panel: X/Y axes, 7 buttons, POV hat)
+- **Multi-Display Management dialog (captured 2026-06-28, user opened it):** `mfd-detected-displays.png`, `mfd-assign-roles.png`, `bms-apply-displays.png`, `display-management-dialog.png` — all the same full-dialog capture (2 detected displays, 5 role dropdowns + CALIBRATE, APPLY DCS/BMS buttons, launch-without-override warning). Crop as needed per page.
 
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
-- `mfd-detected-displays.png`, `mfd-assign-roles.png`, `display-management-card.png` — the **Multi-Display Management dialog would not open** in the automated session (the one dialog that's a separate top-level window; opened 0 windows). Capture manually, or crop `display-management-card` from `home-overview.png`.
+- `display-management-card.png` — the card on the home page; crop from `home-overview.png` (the dialog itself is now captured — see above).
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
 - `dcs-monitor-options.png`, `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png`, `rttclient-tray.png`, `install-uac-prompt.png`, `install-wizard.png`, `install-firewall-prompt.png`, `joycpl-ghost-joysticks.png`, `vft5-joycpl.png` — **OS dialogs / in-sim screens**, capture live during real use.
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
