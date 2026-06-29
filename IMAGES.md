@@ -16,6 +16,31 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 ---
 
+## Capture status (updated 2026-06-28)
+
+**Captured from the live manager** (via the fake-board harness — see bottom section). These are real 1920×1032 PNGs already in `images/`:
+
+- `home-overview.png`, `home-new-board-detected.png`
+- `board-new-badge.png`, `board-configured.png`, `swap-export-config.png`
+- `board-wizard-open.png`, `board-wizard-name.png`, `board-wizard-panels.png`, `board-wizard-review.png`
+- `pin-assign-panel-view.png`, `pin-assign-autosuggest.png` (= same screen), `pin-assign-export.png` (= wizard review showing Export pinout)
+- `test-live-view.png`, `avionics-panels.png`, `avionics-instruments.png` (ELEC panel + instruments tab)
+- `settings-page.png`
+- `dcs-setup-dialog.png`, `dcs-setup-button.png` (= DCS Integration dialog, Installed)
+- `bms-driver-ready.png`, `bms-keyfile-dialog.png` (= Export to BMS dialog, 4 of 4 devices ready)
+
+**Still outstanding** (could not be captured headlessly / need real artifacts):
+
+- `mfd-detected-displays.png`, `mfd-assign-roles.png`, `display-management-card.png` — the **Multi-Display Management dialog would not open** in the automated session (the one dialog that's a separate top-level window; opened 0 windows). Capture manually, or crop `display-management-card` from `home-overview.png`.
+- `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
+- `dcs-monitor-options.png`, `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png`, `rttclient-tray.png`, `install-uac-prompt.png`, `install-wizard.png`, `install-firewall-prompt.png`, `joycpl-ghost-joysticks.png`, `vft5-joycpl.png` — **OS dialogs / in-sim screens**, capture live during real use.
+- `vft5-firmware-page.png`, `vft5-profiles-page.png`, `firmware-page.png`, `firmware-flashing.png` — Firmware/Profiles pages (Firmware page is reachable; a connected VFT5 is needed for the populated states).
+- All 🔧 hardware photos and ✏️ wiring diagrams.
+
+> Note: the firmware (`Right Aft Console`) and pin-assign captures used the **`all` preset** of `mock_boards.py`, which announces this machine's two registered board UUIDs so they show green/configured. The wizard captures used `+ Add board`.
+
+---
+
 ## Already referenced in pages (✅ — these placeholders exist; drop the file in to fill them)
 
 ### Home
