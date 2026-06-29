@@ -68,9 +68,9 @@ The DCS integration handles communication between DCS and the manager — it nee
 
 ---
 
-**Why do all three AIM Ghost Joysticks have the same name in Windows?**
+**How many AIM Ghost Joystick devices does the manager create?**
 
-They share the same USB vendor/product ID, so Windows shows the same name for all three. They have distinct internal identifiers that BMS uses to tell them apart. You don't need to rename them — the keyfile references them correctly. See [[Install the Virtual-Joystick Driver]].
+Up to five — four is typical for a full F-16C build. They are named **AIM Ghost Joystick 1**, **AIM Ghost Joystick 2**, and so on. The manager creates exactly the number the catalog requires; the **Create [N] devices** button in the BMS keyfile dialog shows the correct count. See [[Install the Virtual-Joystick Driver]].
 
 ---
 

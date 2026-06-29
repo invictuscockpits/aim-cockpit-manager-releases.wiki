@@ -9,9 +9,9 @@
 
 ## What this driver does
 
-BMS reads game controllers using standard HID (joystick) input. Your cockpit panels are network devices, not USB controllers — so the manager installs an **AIM Ghost Joystick** virtual driver that creates up to three virtual joystick devices on your PC. The manager bridges network input from your boards to these virtual devices, and BMS reads them like any other controller.
+BMS reads game controllers using standard HID (joystick) input. Your cockpit panels are network devices, not USB controllers — so the manager installs an **AIM Ghost Joystick** virtual driver that creates up to five virtual joystick devices on your PC. The manager bridges network input from your boards to these virtual devices, and BMS reads them like any other controller.
 
-The driver is **EV-signed** (Extended Validation code signed by Invictus Cockpit Systems) and does not require test signing or any Windows security changes.
+The driver is **EV-signed** (Extended Validation code signed by Invictus Machine LLC) and does not require  any Windows security changes.
 
 ## Steps
 
@@ -25,7 +25,7 @@ The top of the dialog shows the **AIM GHOST JOYSTICKS** status.
 
 1. Click **Install driver**. Windows will prompt for administrator permission — click **Yes**.
 2. The manager installs the driver and the status updates. This takes a few seconds.
-3. Click **Create [N] devices** to create the virtual joystick instances. The number shown matches what the F-16C catalog needs (typically 3).
+3. Click **Create [N] devices** to create the virtual joystick instances. The number shown matches what the F-16C catalog needs (typically 4).
 4. The status changes to **[N] of [N] devices ready**.
 
 ### If the status shows devices created but count is wrong
@@ -36,10 +36,7 @@ The top of the dialog shows the **AIM GHOST JOYSTICKS** status.
 
 ## Check it worked
 
-The status banner should read **[N] of [N] devices ready** with a green border. Open Windows **Settings → Bluetooth & devices → Controllers** (or `joy.cpl` in Run) and you'll see entries named **AIM Ghost Joystick**.
-
-> [!NOTE]
-> All three virtual joysticks share the same name in the controller list — this is expected. They have distinct internal identifiers that BMS uses to differentiate them. You don't need to rename them.
+The status banner should read **[N] of [N] devices ready** with a green border. Open Windows **Settings → Bluetooth & devices → Controllers** (or `joy.cpl` in Run) and you'll see entries named **AIM Ghost Joystick 1**, **AIM Ghost Joystick 2**, and so on — one per virtual device created.
 
 ## If something's wrong
 
