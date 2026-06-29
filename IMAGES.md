@@ -174,4 +174,55 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 ## Capturing manager screenshots without hardware / a running sim
 
-_(filled in below once the dev/mock-mode investigation completes)_
+**Summary:** there is no single "mimic mode" flag. But the manager's board
+discovery is a plain TCP protocol, so a small helper script can make fake
+boards appear online — enough to capture most of the manager-UI screenshots
+with no real hardware. A few states genuinely can't be faked.
+
+### The fake-board helper
+
+`mock_boards.py` (kept in `C:\Users\Chris\Documents\aim-dev-tools\`, outside this
+repo) connects to the running manager on `127.0.0.1:8888` and pretends to be
+one or more boards. Stdlib only — no install needed to run it.
+
+**Flow:**
+1. Launch the manager (any normal launch; add `--dev` to also un-hide the
+   Debug log / Deadband / Factory pages — see below).
+2. In a second terminal: `python mock_boards.py` (default preset = a NEW
+   Sidewinder + NEW Phoenix + an UNCONFIGURED board).
+3. Screenshot the Network-page states, open the wizard, etc.
+4. For the green/configured look: `python mock_boards.py --preset configured`,
+   then run the **real wizard** on each board and Save. The fake board acks
+   the config push and "reboots," and the manager matches it to the registry
+   entry it just wrote → the row turns green with the name you chose. This also
+   lets you screenshot pin-assignment, auto-suggest, export, live view, and
+   swap export/import — all the configured-board screens.
+
+### What each state needs
+
+| Image group | Fakeable? | How |
+|---|---|---|
+| Network: NEW / UNCONFIGURED badges | ✅ | `mock_boards.py` default preset |
+| Network: green configured board | ✅ | `--preset configured` + run the real wizard |
+| Board wizard (open/name/panels) | ✅ | Open the wizard on a fake NEW board |
+| Pin assignment / auto-suggest / export | ✅ | After the wizard configures a fake board |
+| Live / Test view (static) | ✅ | Configured fake board (switch *movement* would need the script to also send `CTL:` messages — not built yet) |
+| Swap export/import config | ✅ | Configured fake board + a second NEW one |
+| Display Management card + dialog | ✅ | Already works with no hardware; detected-displays list = your real monitors |
+| DCS card: Installed / Update available | ✅ | Run the real install (just a file copy), or place an older copy for the stale state |
+| Settings page | ✅ | Always available |
+| Avionics panels / instruments | ✅ | Always renders the full F-16C catalog, no hardware |
+| Home overview (hero) | ✅ | With fake boards online |
+| Update banner | ⚠️ | Needs an actual newer release published (or a dev-forced state) |
+| Firmware page (board) | ✅ | Fake board appears as a flash target; an actual flash needs a real board |
+| **BMS driver "devices ready" / joy.cpl Ghost Joysticks** | ❌ | Needs the real EV-signed driver installed + devices provisioned (UAC). Not fakeable. |
+| **VFT5 stick connected (firmware version, apply)** | ❌ | Needs a real VFT5 on USB. (The Profiles grip dropdown + preview *do* render with no stick.) |
+| **OS dialogs** (UAC, firewall, DCS Options, BMS Launcher, RTTClient tray) | ❌ | Capture live during real install/use |
+| **Hardware photos / wiring diagrams** | ❌ | Physical photos / drawn diagrams |
+
+### Dev mode
+
+Launch with `--dev` (or triple-click the logo in-app) to un-hide developer
+pages: **Debug log**, **Deadband**, **Factory** calibration. Dev mode does NOT
+inject fake hardware or fake sim/connection states — those still come from the
+real artifacts above. It's only useful if you want to document those dev pages.
