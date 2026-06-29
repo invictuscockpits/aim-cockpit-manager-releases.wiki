@@ -76,7 +76,7 @@ Up to five — four is typical for a full F-16C build. They are named **AIM Ghos
 
 **I launched BMS and my cockpit controls stopped working. What happened?**
 
-BMS was launched with a Setup override, which regenerated the keyfile and overwrote your bindings. Always use **"Launch without any Setup override."** Re-export the keyfile from the manager and reload it in BMS to restore bindings. See [[Load the Keyfile]].
+BMS was launched with overrides applied, which regenerated the keyfile and overwrote your bindings. Always tick **"Launch without applying overrides"** in the launcher. Re-export the keyfile from the manager and reload it in BMS to restore bindings. See [[Load the Keyfile]].
 
 ---
 

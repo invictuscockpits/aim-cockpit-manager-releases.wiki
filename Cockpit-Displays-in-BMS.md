@@ -52,14 +52,14 @@ Click **APPLY BMS DISPLAYS**. The manager:
 - Enables RTT texture export by writing `g_bExportRTTTextures 1` to `Falcon BMS User.cfg`.
 
 > [!NOTE]
-> The export flag goes in `Falcon BMS User.cfg`, not the base `Falcon BMS.cfg`. The User.cfg takes precedence and is honored even when launching BMS "without any Setup override."
+> The export flag goes in `Falcon BMS User.cfg`, not the base `Falcon BMS.cfg`. The User.cfg takes precedence and is honored even when launching BMS without applying overrides.
 
 The status line updates to **BMS displays: installed**.
 
 > [!IMPORTANT]
-> **Always launch BMS using "Launch without any Setup override."**
+> **Always launch BMS with "Launch without applying overrides" ticked.**
 >
-> Launching with a Setup override causes BMS to rewrite its cfg — which overwrites the texture export settings the manager just applied. Your displays go black and your keyfile gets clobbered at the same time. "Launch without any Setup override" is the only safe launch mode for cockpit builders.
+> Launching with overrides applied causes BMS to rewrite its cfg — which overwrites the texture export settings the manager just applied. Your displays go black and your keyfile gets clobbered at the same time. "Launch without applying overrides" is the only safe launch mode for cockpit builders.
 
 ### 4. Start RTTClient
 
@@ -71,7 +71,7 @@ RTTClient (`RTTClient64.exe`) must be running for the displays to appear on your
 
 ### 5. Launch BMS and fly
 
-Start BMS using **"Launch without any Setup override."** Load into a mission. Your secondary monitors should show the assigned cockpit views once you're in the cockpit.
+Start BMS with **"Launch without applying overrides"** ticked. Load into a mission. Your secondary monitors should show the assigned cockpit views once you're in the cockpit.
 
 > [!NOTE]
 > RTTClient only receives textures while BMS is actively rendering a cockpit. The display windows appear when RTTClient starts, but they show the cockpit view only once you're loaded into a mission.
@@ -87,7 +87,7 @@ The dialog's BMS status line reads **BMS displays: installed**.
 | Problem | Fix |
 |---|---|
 | APPLY BMS DISPLAYS button is grayed out | RTTClient not found. Check that `[BMS]\Tools\RTTRemote\RTTClient64.exe` exists. |
-| Displays are black after launching BMS | BMS was likely launched with a Setup override, resetting User.cfg. Re-apply in the manager, then relaunch BMS without override. |
+| Displays are black after launching BMS | BMS was likely launched with overrides applied, resetting User.cfg. Re-apply in the manager, then relaunch BMS with "Launch without applying overrides" ticked. |
 | RTTClient is in the tray but displays show nothing | Make sure you're loaded into a mission — BMS only exports cockpit textures once an aircraft is active. |
 | Display is assigned but doesn't appear on that monitor | Check that RTTClient is running (system tray). If it's not there, start it manually or enable auto-launch in Settings. |
 | Status shows "BMS displays: update available" | Monitor assignments changed since you last applied. Click APPLY BMS DISPLAYS again and relaunch BMS. |

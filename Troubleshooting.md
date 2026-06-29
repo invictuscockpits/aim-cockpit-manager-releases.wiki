@@ -74,7 +74,7 @@ Two controls are sharing the same pin. Open the pin assignment view — conflict
 
 - Confirm the AIM Ghost Joystick driver is installed and shows the correct device count (**[N] of [N] devices ready**). See [[Install the Virtual-Joystick Driver]].
 - Confirm the keyfile is loaded in BMS and current — **BMS KEYFILE** card on the home page should show **Installed**, not **Update available**. See [[Load the Keyfile]].
-- Confirm BMS was launched with **"Launch without any Setup override"** — launching with an override regenerates the keyfile and wipes your bindings.
+- Confirm BMS was launched with **"Launch without applying overrides"** ticked — launching with overrides applied regenerates the keyfile and wipes your bindings.
 
 ---
 

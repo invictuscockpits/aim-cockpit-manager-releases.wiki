@@ -13,11 +13,13 @@
 ## Critical: how to launch BMS
 
 > [!IMPORTANT]
-> **Always use "Launch without any Setup override."**
+> **Always tick "Launch without applying overrides" in the launcher.**
 >
-> If you launch BMS with a Setup override, the BMS launcher overwrites your custom keyfile and regenerates it from its own defaults — your cockpit panel bindings stop working. Cockpit lights and instruments (which come from shared memory) will still function, which can make it look like everything is fine when the inputs are actually broken.
+> If you launch BMS with overrides applied, the launcher overwrites your custom keyfile and regenerates it from its own defaults — your cockpit panel bindings stop working. Cockpit lights and instruments (which come from shared memory) will still function, which can make it look like everything is fine when the inputs are actually broken.
 >
-> Use "Launch without any Setup override" every time. This is the only launch mode that respects the keyfile you loaded.
+> In the BMS launcher, tick **Launch without applying overrides** (next to the LAUNCH button) every time. This is the only launch mode that respects the keyfile you loaded.
+
+![BMS launcher with "Launch without applying overrides" ticked](images/bms-launch-without-override.png)
 
 ---
 
@@ -25,12 +27,12 @@
 
 Loading through the BMS Launcher's Controllers setup can be unreliable. The more dependable method is to load from inside BMS itself after launching:
 
-1. Launch BMS using **"Launch without any Setup override."**
+1. Launch BMS with **"Launch without applying overrides"** ticked.
 2. Once BMS is running, go to **Setup → Controllers**.
 3. Click **Load** and navigate to `[BMS install]\User\Config\`.
 4. Select **Invictus AIM F-16.key** and confirm.
 
-As long as you always launch without a Setup override, BMS remembers this keyfile — you only need to load it once (or again after re-exporting).
+As long as you always launch without applying overrides, BMS remembers this keyfile — you only need to load it once (or again after re-exporting).
 
 > [!TIP]
 > After loading, you can verify the bindings in the same Controllers screen — search for any cockpit panel callback to confirm it's mapped to an AIM Ghost Joystick device and button number.
@@ -54,7 +56,7 @@ Once assigned, axis bindings are saved with your keyfile. You only need to do th
 
 ## Keeping the keyfile current
 
-The BMS Launcher's Setup override isn't the only way your keyfile can go stale:
+Launching with overrides applied isn't the only way your keyfile can go stale:
 
 - **Manager update**: when the manager ships new control bindings, the **BMS KEYFILE** card on the home page shows **Update available**. Run the export again to pull in the new bindings.
 - **Pin changes**: if you reassign a cockpit control to a different button or encoder after the keyfile was generated, re-export to keep BMS in sync.

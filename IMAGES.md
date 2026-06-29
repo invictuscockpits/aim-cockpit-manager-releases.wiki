@@ -40,7 +40,8 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `network-fix-banner.png` — **captured 2026-06-28** (user removed 192.168.100.1; banner reads "AIM network not configured", with adapter picker + Fix button).
 - `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
 - **Install flow (captured/produced 2026-06-28, user reinstalled):** `install-mode.png` (real — Select install mode, "Install for me only") and `install-wizard.png` (real — Select Destination, per-user path) are genuine captures. `install-firewall-prompt.png` is an **accurate SVG reproduction** (rendered to PNG via headless Chrome; validated against a real Windows firewall dialog) — the real prompt can't be re-triggered because the firewall rule for the manager's exe path already exists. There is **no** `install-uac-prompt` — the installer is per-user (`PrivilegesRequired=lowest`) and EV-signed, so the manager install shows no UAC; that step was removed from the Install page.
-- Still need live capture: `bms-controllers-load.png`, `bms-launch-without-override.png`, `bms-axis-assign.png` (BMS launcher / in-sim), `rttclient-tray.png` (RTTClient tray).
+- `bms-launch-without-override.png` — **captured 2026-06-28** (real BMS launcher, "Launch without applying overrides" ticked). The launcher formerly known as the FalconBMS Alternative Launcher is now the default BMS launcher; the wiki wording was updated from "Launch without any Setup override" to the launcher's actual label "Launch without applying overrides".
+- Still need live capture: `bms-controllers-load.png`, `bms-axis-assign.png` (in-sim Controllers screen), `rttclient-tray.png` (RTTClient tray).
 - `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 
@@ -145,7 +146,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 ### Load the Keyfile
 | File | Type | What it shows | Notes |
 |---|---|---|---|
-| `bms-launch-without-override.png` | 🖥️ | BMS Launcher with **"Launch without any Setup override"** selected | Critical-step illustration |
+| `bms-launch-without-override.png` | 🖥️ | ✅ captured — BMS launcher with **"Launch without applying overrides"** ticked | done |
 | `bms-controllers-load.png` | 🖥️ | BMS Setup → Controllers → Load, selecting Invictus AIM F-16.key | In BMS |
 
 ### Assign Axes in BMS
