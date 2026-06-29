@@ -52,9 +52,9 @@
 
 **P1–P8** — The eight analog potentiometer channels on a Sidewinder board. Numbered separately from GPIO pins.
 
-**RTTRemote** — A BMS tool package located at `[BMS install]\Tools\RTTRemote\`. Contains `RTTClient.ini` (the display configuration) and `RTTClient64.exe` (see **RTTClient**). The manager writes the INI and enables texture export automatically via **Apply BMS Displays**.
+**RTTClient** — A BMS application (`RTTClient64.exe`, located at `[BMS install]\Tools\RTTRemote\`) that reads cockpit display textures exported by BMS and renders them into windows on secondary monitors on the **same PC**. The manager configures RTTClient automatically via **Apply BMS Displays**.
 
-**RTTClient** — The application (`RTTClient64.exe`) within the RTTRemote package. Runs separately alongside BMS, reads the cockpit display textures BMS exports in real time, and renders them into positioned windows on secondary monitors. Must be running for cockpit displays to appear.
+**RTTRemote** — A BMS feature for streaming cockpit display textures **over a local network to a different computer**. Configured through the `[NETWORKED]` section of `RTTClient.ini`. The manager does not configure RTTRemote and leaves that section untouched.
 
 **Sidewinder** — The AIM panel board with 46 GPIO pins, 8 potentiometer channels (P1–P8), 2 I²C channels, and 2 SPI channels. Formerly called Janus.
 
