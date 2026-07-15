@@ -32,7 +32,9 @@ If you already have other tools hooked into `Export.lua` (such as other export s
 > [!NOTE]
 > If the card shows **Update available** rather than **Install**, a newer version of the integration is bundled with this version of the manager. Click **Update** to replace the older files — the process is identical to a fresh install.
 
-### 3. Check the DCS install folder
+### 3. Check the DCS install folder (only for cockpit displays)
+
+You can **skip this for a controls-only setup** — it only matters if you're putting a cockpit display like the F-16C RWR on a monitor.
 
 The card also shows your **DCS install folder** — where DCS World and its aircraft modules are installed. This is separate from the Saved Games folder above, and the manager needs it to apply aircraft display fixes such as the F-16C RWR display patch (see [[Cockpit Displays in DCS]]).
 
