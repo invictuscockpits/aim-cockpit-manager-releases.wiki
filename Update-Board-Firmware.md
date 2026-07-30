@@ -5,10 +5,21 @@
 ## Before you begin
 
 - The board is powered on and showing as connected (green dot) on the Network page.
-- You have a firmware `.bin` file for your board type.
+- You have a firmware `.bin` file for your board type (see below).
 
 > [!TIP]
 > OTA (over-the-air, meaning over the cockpit network) is the normal update path. You do not need to open anything or touch the board. USB flashing is a fallback for boards that are too new to have OTA-capable firmware already on them.
+
+## Where to get firmware
+
+Firmware is published on the [aim-panel-firmware releases page](https://github.com/invictuscockpits/aim-panel-firmware/releases). Each release has one file per board type:
+
+- `SidewinderFirmware-<version>.bin` for the AIM Sidewinder
+- `PhoenixFirmware-<version>.bin` for the AIM Phoenix
+
+The two are not interchangeable. Download the one matching your board.
+
+From manager v1.5.0, you don't need to visit the page at all: select your board on the Firmware page and click **Check for updates**. If a newer version exists, a banner appears with a **Download** button that stages the correct file for your board automatically; then click **Upload & flash**.
 
 ---
 
