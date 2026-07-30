@@ -17,7 +17,7 @@ The manager checks your network configuration when it launches. If it detects th
 ![Network page alert "AIM network not configured" with an adapter picker and a Fix button](images/network-fix-banner.png)
 
 1. Click the adapter name in the alert to confirm it's your cockpit adapter (not your internet connection).
-2. Click **Fix**. The manager will ask for administrator permission (one UAC prompt), add `192.168.100.1` to that adapter, and verify the change.
+2. Click **Fix**. The manager will ask for administrator permission (one UAC prompt), add `192.168.100.1` to that adapter, and verify the change. From v1.4.0, Fix also permanently reserves the whole `192.168.100.x` range for that adapter, which prevents the Hyper-V/virtual-adapter conflict described below.
 3. The alert disappears and the status updates to **Listening**.
 
 That's it. The fix persists across reboots; you won't need to do this again unless Windows resets the adapter (sometimes happens after a major Windows update or driver reinstall. The manager will alert you again if it does).
@@ -92,7 +92,7 @@ Work through these checks in order:
 
 Hyper-V's **Default Switch** (and the WSL NAT) picks a random private subnet at every boot; VMware / VirtualBox host-only networks sit wherever you configured them. If one lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows may route board traffic into the virtual switch, where it dead-ends. Because the Default Switch re-rolls per boot, the classic symptom is *"worked for weeks, broke after a reboot"* with a configuration that still looks correct.
 
-From manager v1.4.0, the Network page warns you and names the offending adapter automatically.
+From manager v1.4.0, the Network page warns you and names the offending adapter automatically, and the **Fix** button immunizes you: it installs a permanent route reservation for `192.168.100.0/24` on your cockpit adapter at metric 1. Auto-created routes carry metric 256, so the reservation always outranks whatever a virtual switch grabs. If you've run Fix on v1.4.0 or newer, this conflict is already solved and you can stop reading. The manual fixes below are for older versions, or if you configured the IP by hand.
 
 **Check which interface owns the cockpit subnet:**
 
@@ -104,10 +104,10 @@ Get-NetRoute -DestinationPrefix 192.168.100.0/24 | Format-Table InterfaceAlias, 
 
 **Fixes, in order of preference:**
 
-1. **Prefer the cockpit NIC.** Lower its interface metric so it wins the route (admin PowerShell; lower metric = higher priority; Hyper-V and WSL keep working):
+1. **Reserve the subnet for the cockpit NIC** (what Fix does on v1.4.0+; run it yourself on older versions). An explicit metric-1 route always beats the auto-created routes virtual adapters get. Admin PowerShell, replace `Ethernet` with your cockpit adapter's name:
 
     ```powershell
-    Set-NetIPInterface -InterfaceAlias "Ethernet" -InterfaceMetric 5
+    New-NetRoute -DestinationPrefix "192.168.100.0/24" -InterfaceAlias "Ethernet" -RouteMetric 1
     ```
 
 2. **Re-home the virtual network.** For switches you created yourself, rebuild the NAT on a range outside `192.168.100.0/24` (e.g. `192.168.200.0/24`). The auto-generated Default Switch can't be pinned. Use the metric fix for that one.

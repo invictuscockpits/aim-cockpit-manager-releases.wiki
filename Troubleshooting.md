@@ -18,7 +18,7 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 
 If Hyper-V, WSL, or a VM hypervisor is installed, its virtual switch (`vEthernet` / `VMnet` adapters in `ipconfig`) claims its own subnet, and Hyper-V's **Default Switch picks a new random subnet at every boot**. When it lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows can route board traffic into the virtual switch instead of the cockpit NIC. Your configuration still looks correct, `192.168.100.1` bound, manager **Listening**, but boards don't appear.
 
-**Check:** `ipconfig`. Any `vEthernet` or `VMnet` adapter holding a `192.168.100.x` address is the conflict. Fixes (route metric, re-homing the switch, or disabling the adapter) are in the **Virtual adapters** section of [[Set Up the Cockpit Network]]. From manager v1.4.0, the Network page flags this automatically.
+**Check:** `ipconfig`. Any `vEthernet` or `VMnet` adapter holding a `192.168.100.x` address is the conflict. Fixes (subnet reservation, re-homing the switch, or disabling the adapter) are in the **Virtual adapters** section of [[Set Up the Cockpit Network]]. From manager v1.4.0, the Network page flags this automatically, and running **Fix** installs a permanent subnet reservation that prevents it entirely.
 
 ---
 
