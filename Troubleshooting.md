@@ -9,7 +9,18 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 - Confirm the PoE switch provides **802.3at** power. AIM boards require 802.3at — they are not compatible with 802.3af-only switches.
 - Check the switch link light for the port the board is plugged into. No link light = cable or port issue.
 - Confirm the PC's cockpit network adapter has the correct static IP (`192.168.100.1`). Use the manager's **Fix it for me** button on the Network page if the adapter isn't configured yet. See [[Set Up the Cockpit Network]].
+- If your PC has Hyper-V, WSL, VMware, or VirtualBox installed, a virtual network adapter may have taken over the cockpit's addresses — see the next section.
 - Power-cycle the board — hold until the link light returns, then wait 10–15 seconds for the board to boot and announce itself.
+
+---
+
+## Boards worked before, then vanished after a reboot
+
+If your PC has Hyper-V, WSL (Windows Subsystem for Linux), VMware, or VirtualBox installed, Windows creates extra, invisible "virtual" network adapters. Each one grabs its own block of addresses — and sometimes one grabs the cockpit's block, `192.168.100.x`. When that happens, Windows can deliver cockpit traffic to the virtual adapter, which leads nowhere, even though everything else about your setup is correct.
+
+Hyper-V picks new addresses every time Windows starts, so this can strike out of nowhere: the cockpit works for weeks, then one reboot breaks it.
+
+**Check:** run `ipconfig` in a terminal and look at every adapter named `vEthernet` (or mentioning VMware / VirtualBox). If one of them shows an address starting with `192.168.100.`, you've found the problem. See the **Virtual adapters** section of [[Set Up the Cockpit Network]] for two easy fixes. From manager v1.4.0, the Network page warns you about this automatically.
 
 ---
 

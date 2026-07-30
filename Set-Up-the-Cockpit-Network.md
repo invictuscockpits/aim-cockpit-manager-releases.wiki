@@ -82,9 +82,33 @@ Work through these checks in order:
 
 **3. Right adapter.** The `192.168.100.1` address has to be on the adapter that's physically connected to the cockpit switch, not a virtual adapter or your Wi-Fi. Run `ipconfig` in a terminal and look for `192.168.100.1` under the correct adapter.
 
-**4. Windows Firewall.** If you dismissed the firewall prompt when the manager first launched, port 8888 inbound may be blocked. Check **Windows Defender Firewall → Allow an app through Windows Firewall** and make sure **AIM Cockpit Manager** is checked for **Private networks**.
+**4. Virtual adapters.** If your PC has Hyper-V, WSL, VMware, or VirtualBox installed, one of their invisible network adapters may have taken over the cockpit's addresses. See the next section.
 
-**5. Still nothing?** See [[Troubleshooting]] for deeper steps.
+**5. Windows Firewall.** If you dismissed the firewall prompt when the manager first launched, port 8888 inbound may be blocked. Check **Windows Defender Firewall → Allow an app through Windows Firewall** and make sure **AIM Cockpit Manager** is checked for **Private networks**.
+
+**6. Still nothing?** See [[Troubleshooting]] for deeper steps.
+
+## Virtual adapters (Hyper-V, WSL, VMware, VirtualBox)
+
+Some Windows features (Hyper-V, WSL) and virtual-machine programs (VMware, VirtualBox) quietly create **extra, invisible network adapters**. You can spot them in `ipconfig` — they have names like `vEthernet (Default Switch)` and don't correspond to any real port on your PC.
+
+Each of these grabs its own block of addresses, and sometimes one grabs the cockpit's block: `192.168.100.x`. Windows then sees two roads to the cockpit addresses and may send your board traffic down the virtual one — which leads nowhere. Everything *looks* right (`192.168.100.1` is set, the manager says Listening), but boards never appear.
+
+Hyper-V picks a **new random block every time Windows starts**, so your cockpit can work fine for weeks and then stop after a reboot. From manager v1.4.0, the Network page shows a warning naming the adapter when this happens.
+
+**To check:** run `ipconfig` and look at every `vEthernet` (or VMware / VirtualBox) adapter. If one shows an IPv4 address starting with `192.168.100.`, that's the conflict.
+
+**Fix — pick whichever suits you:**
+
+1. **Tell Windows to always prefer your real network port** (recommended — permanent, and Hyper-V / WSL keep working). Open an Administrator PowerShell and run this, replacing `Ethernet` with your cockpit adapter's name:
+
+    ```powershell
+    Set-NetIPInterface -InterfaceAlias "Ethernet" -InterfaceMetric 5
+    ```
+
+    The number is a priority — lower wins. Your real port becomes the preferred road for cockpit traffic.
+
+2. **Turn the virtual adapter off while flying** (simplest if you rarely use Hyper-V or WSL). Press `Win + R`, type `ncpa.cpl`, press Enter, right-click the `vEthernet` adapter and choose **Disable**. Re-enable it the same way when you need it again.
 
 ---
 
