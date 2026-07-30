@@ -21,7 +21,7 @@ Click the **Firmware** icon in the manager sidebar.
 ![Firmware page with the target dropdown and the drop area for a .bin file](images/firmware-page.png)
 
 > [!NOTE]
-> The Firmware page is shared with the [[VFT5 Side-Stick]] — the target dropdown lists the Viper Force Transducer alongside any connected panel boards. Pick the panel board you want to update.
+> The Firmware page is shared with the [[VFT5 Side-Stick]]. The target dropdown lists the Viper Force Transducer alongside any connected panel boards. Pick the panel board you want to update.
 
 ### 2. Select the target board
 
@@ -61,7 +61,7 @@ You can click **Cancel** during the upload or verify stages to abort. The board 
 
 If the board doesn't acknowledge the update request within 10 seconds, you'll see:
 
-> The board didn't respond to the update request. Its firmware may be too old to update over the network — update it over USB instead.
+> The board didn't respond to the update request. Its firmware may be too old to update over the network. Update it over USB instead.
 
 This means the firmware currently on the board predates OTA support. You'll need to flash it once over USB. Contact support for instructions specific to your board.
 
@@ -71,8 +71,8 @@ This means the firmware currently on the board predates OTA support. You'll need
 
 | Problem | Fix |
 |---|---|
-| Board doesn't appear in the dropdown | Check the Network page — the board must be connected and showing a green dot before it appears here. |
-| Upload starts but fails partway through | Check the PoE switch link light. A momentary network dropout during transfer causes the board to abort. Try again — the board returns to its previous firmware if the new one doesn't verify. |
+| Board doesn't appear in the dropdown | Check the Network page. The board must be connected and showing a green dot before it appears here. |
+| Upload starts but fails partway through | Check the PoE switch link light. A momentary network dropout during transfer causes the board to abort. Try again. The board returns to its previous firmware if the new one doesn't verify. |
 | Board reboots but comes back with the old firmware version | Verification failed and the board rolled back. Try again with a fresh copy of the firmware file. |
 | Wrong board type flashed | The board will likely fail to boot. Flash the correct firmware over USB to recover. |
 

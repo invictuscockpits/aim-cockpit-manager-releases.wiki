@@ -2,7 +2,7 @@
 
 **What you'll do:** give your PC a second IP address on the cockpit subnet so the manager can find your boards.
 
-Your boards and the manager talk to each other on a private subnet — `192.168.100.x`. Your PC needs to have the address `192.168.100.1` on the Ethernet adapter that's connected to the cockpit switch. This doesn't affect your internet connection; your other adapter (Wi-Fi or the one plugged into your router) keeps working normally.
+Your boards and the manager talk to each other on a private subnet, `192.168.100.x`. Your PC needs to have the address `192.168.100.1` on the Ethernet adapter that's connected to the cockpit switch. This doesn't affect your internet connection; your other adapter (Wi-Fi or the one plugged into your router) keeps working normally.
 
 ## Before you begin
 
@@ -10,19 +10,19 @@ Your boards and the manager talk to each other on a private subnet — `192.168.
 - The PoE switch is powered on.
 - The manager is installed and running. See [[Install the Manager]].
 
-## Option A — Let the manager do it (recommended)
+## Option A: Let the manager do it (recommended)
 
 The manager checks your network configuration when it launches. If it detects that the cockpit adapter doesn't have the right IP, it shows an alert on the **Network** page.
 
 ![Network page alert "AIM network not configured" with an adapter picker and a Fix button](images/network-fix-banner.png)
 
 1. Click the adapter name in the alert to confirm it's your cockpit adapter (not your internet connection).
-2. Click **Fix** — the manager will ask for administrator permission (one UAC prompt), add `192.168.100.1` to that adapter, and verify the change.
+2. Click **Fix**. The manager will ask for administrator permission (one UAC prompt), add `192.168.100.1` to that adapter, and verify the change.
 3. The alert disappears and the status updates to **Listening**.
 
-That's it. The fix persists across reboots; you won't need to do this again unless Windows resets the adapter (sometimes happens after a major Windows update or driver reinstall — the manager will alert you again if it does).
+That's it. The fix persists across reboots; you won't need to do this again unless Windows resets the adapter (sometimes happens after a major Windows update or driver reinstall. The manager will alert you again if it does).
 
-## Option B — Set it manually
+## Option B: Set it manually
 
 Use this if the automatic fix didn't work, or if you prefer to set it yourself.
 
@@ -47,7 +47,7 @@ The Advanced → Add button is grayed out on DHCP adapters. Use PowerShell inste
     Get-NetAdapter | Where-Object Status -eq 'Up'
     ```
 
-    Note the `Name` column — it's usually `Ethernet`, `Ethernet 2`, or similar. Don't pick your Wi-Fi adapter.
+    Note the `Name` column. It's usually `Ethernet`, `Ethernet 2`, or similar. Don't pick your Wi-Fi adapter.
 
 3. Add the IP (replace `Ethernet` with your adapter's actual name):
 
@@ -70,13 +70,13 @@ Switch back to the manager. The Network page should show:
 - Status: **Listening**
 - No alert banner
 
-Power on a board. Within a few seconds of it booting, a row should appear in the board list with a green or amber dot and the board's IP address. If you see it, you're done — move on to [[Add Your First Board]].
+Power on a board. Within a few seconds of it booting, a row should appear in the board list with a green or amber dot and the board's IP address. If you see it, you're done. Move on to [[Add Your First Board]].
 
 ## If boards still don't appear
 
 Work through these checks in order:
 
-**1. Link light on the switch port.** Look at the port your board is plugged into — there should be a green or amber LED. No light at all means a cable, PoE, or power issue. Swap the cable first.
+**1. Link light on the switch port.** Look at the port your board is plugged into. There should be a green or amber LED. No light at all means a cable, PoE, or power issue. Swap the cable first.
 
 **2. PoE standard.** Confirm your switch supports **IEEE 802.3at** (PoE+). Boards will not power up from an 802.3af (standard PoE) switch. Check your switch's specs.
 
@@ -90,7 +90,7 @@ Work through these checks in order:
 
 ## Virtual adapters (Hyper-V, WSL, VMware, VirtualBox)
 
-Hyper-V's **Default Switch** (and the WSL NAT) picks a random private subnet at every boot; VMware / VirtualBox host-only networks sit wherever you configured them. If one lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows may route board traffic into the virtual switch — where it dead-ends. Because the Default Switch re-rolls per boot, the classic symptom is *"worked for weeks, broke after a reboot"* with a configuration that still looks correct.
+Hyper-V's **Default Switch** (and the WSL NAT) picks a random private subnet at every boot; VMware / VirtualBox host-only networks sit wherever you configured them. If one lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows may route board traffic into the virtual switch, where it dead-ends. Because the Default Switch re-rolls per boot, the classic symptom is *"worked for weeks, broke after a reboot"* with a configuration that still looks correct.
 
 From manager v1.4.0, the Network page warns you and names the offending adapter automatically.
 
@@ -110,7 +110,7 @@ Get-NetRoute -DestinationPrefix 192.168.100.0/24 | Format-Table InterfaceAlias, 
     Set-NetIPInterface -InterfaceAlias "Ethernet" -InterfaceMetric 5
     ```
 
-2. **Re-home the virtual network.** For switches you created yourself, rebuild the NAT on a range outside `192.168.100.0/24` (e.g. `192.168.200.0/24`). The auto-generated Default Switch can't be pinned — use the metric fix for that one.
+2. **Re-home the virtual network.** For switches you created yourself, rebuild the NAT on a range outside `192.168.100.0/24` (e.g. `192.168.200.0/24`). The auto-generated Default Switch can't be pinned. Use the metric fix for that one.
 
 3. **Disable the vEthernet adapter** (`ncpa.cpl` → right-click → *Disable*) while using the cockpit, if you rarely need the hypervisor.
 

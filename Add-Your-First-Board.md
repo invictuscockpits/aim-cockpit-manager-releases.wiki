@@ -26,30 +26,30 @@ Click the board row (or the **Set Up** button that appears next to it). The boar
 
 ### 3. Name the board
 
-Give the board a name that tells you where it lives in the cockpit — for example, **Left Console**, **Right Console Aft**, or **Instrument Panel**. This name shows up in the board list and in every panel assigned to this board, so be specific if you have more than one board.
+Give the board a name that tells you where it lives in the cockpit, for example, **Left Console**, **Right Console Aft**, or **Instrument Panel**. This name shows up in the board list and in every panel assigned to this board, so be specific if you have more than one board.
 
 ![Board name entry field in wizard](images/board-wizard-name.png)
 
 ### 4. Pick the cockpit panels on this board
 
-Select which F-16C panels will be physically wired to this board. The manager groups panels by cockpit location — Left Console, Right Console, Instrument Panel, and so on. Check each panel that has switches or knobs connected to this board's pins.
+Select which F-16C panels will be physically wired to this board. The manager groups panels by cockpit location: Left Console, Right Console, Instrument Panel, and so on. Check each panel that has switches or knobs connected to this board's pins.
 
 ![Panel selection screen showing cockpit zones with checkboxes](images/board-wizard-panels.png)
 
 > [!TIP]
-> You can assign more panels later if you're not sure yet. It's easy to add or remove panels from a board after the wizard — you don't need to re-run it from scratch.
+> You can assign more panels later if you're not sure yet. It's easy to add or remove panels from a board after the wizard. You don't need to re-run it from scratch.
 
 ### 5. Assign an SPI channel (if applicable)
 
-If any of the panels you selected have a physical display (UHF, CMDS) or a caution panel with indicator lights, the wizard asks which SPI channel on this board those devices are wired to. Pick **SPI Channel 1** or **SPI Channel 2** to match your wiring. If you're not wiring displays yet, skip this — you can set it later.
+If any of the panels you selected have a physical display (UHF, CMDS) or a caution panel with indicator lights, the wizard asks which SPI channel on this board those devices are wired to. Pick **SPI Channel 1** or **SPI Channel 2** to match your wiring. If you're not wiring displays yet, skip this. You can set it later.
 
 ### 6. Assign pins to your controls
 
-The wizard's **Pins** step lists every switch, knob, and lamp on the panels you picked. Assign each one to a pin on the board — click **Auto-assign** to fill them in sequentially as a starting point, or set them by hand. Switches and indicators use one GPIO pin (three-position switches and encoders use two); pots use a potentiometer channel (P1–P8).
+The wizard's **Pins** step lists every switch, knob, and lamp on the panels you picked. Assign each one to a pin on the board. Click **Auto-assign** to fill them in sequentially as a starting point, or set them by hand. Switches and indicators use one GPIO pin (three-position switches and encoders use two); pots use a potentiometer channel (P1-P8).
 
 ![The wizard's Pins step with controls assigned to GPIO and ADC pins](images/pin-assign-panel-view.png)
 
-This is also where you plan your wiring. For the full workflow — reviewing the auto-assignment, catching pin conflicts, and exporting a printable pin list to wire from — see [[Assign Controls to Pins]].
+This is also where you plan your wiring. For the full workflow. Reviewing the auto-assignment, catching pin conflicts, and exporting a printable pin list to wire from; see [[Assign Controls to Pins]].
 
 ### 7. Save
 
@@ -69,7 +69,7 @@ The board row should show:
 
 | Problem | Fix |
 |---|---|
-| Board disappears after saving | Wait 10–15 seconds — the board reboots to apply its new config. If it doesn't reappear, check the PoE switch link light and try power-cycling the board. |
+| Board disappears after saving | Wait 10-15 seconds. The board reboots to apply its new config. If it doesn't reappear, check the PoE switch link light and try power-cycling the board. |
 | Board reappears with UNCONFIGURED | The config didn't save. Check the network connection and try the wizard again. |
 | Panels I need aren't in the list | Make sure you've selected the correct cockpit zone tab. If a panel is genuinely missing, contact support. |
 

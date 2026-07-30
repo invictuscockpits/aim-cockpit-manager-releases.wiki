@@ -24,7 +24,7 @@ When the download completes:
 
 > **AIM Cockpit Manager X.Y.Z is ready to install.**
 
-Click **Run installer**. The installer launches with a standard Windows UAC prompt. Follow the prompts — the installer closes the manager automatically before replacing files.
+Click **Run installer**. The installer launches with a standard Windows UAC prompt. Follow the prompts. The installer closes the manager automatically before replacing files.
 
 The **View release notes** button opens the GitHub release page in your browser at any point during the process.
 

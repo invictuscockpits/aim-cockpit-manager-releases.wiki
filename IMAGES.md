@@ -1,16 +1,16 @@
 # Wiki Image Manifest
 
-This is an internal working document (not a published wiki page — GitHub wiki ignores files it doesn't link, and nothing links to this). It tracks every image the wiki needs: which already have a placeholder reference in a page, which still need a reference added, the exact content each shot should show, and the manager state required to capture it.
+This is an internal working document (not a published wiki page: GitHub wiki ignores files it doesn't link, and nothing links to this). It tracks every image the wiki needs: which already have a placeholder reference in a page, which still need a reference added, the exact content each shot should show, and the manager state required to capture it.
 
-**Legend — Type:**
-- 📷 **Screenshot** — capture from the manager UI
-- 🖥️ **OS screenshot** — Windows dialog (UAC, firewall, joy.cpl, DCS/BMS UI)
-- 🔧 **Photo** — physical hardware photo
-- ✏️ **Diagram** — illustration/wiring diagram (can be drawn, not captured)
+**Legend: Type:**
+- 📷 **Screenshot**. Capture from the manager UI
+- 🖥️ **OS screenshot**: Windows dialog (UAC, firewall, joy.cpl, DCS/BMS UI)
+- 🔧 **Photo**. Physical hardware photo
+- ✏️ **Diagram**. Illustration/wiring diagram (can be drawn, not captured)
 
-**Legend — Status:**
-- ✅ Referenced — the page already has an `![...](images/...)` tag waiting for the file
-- ➕ To add — image would help but no reference exists in the page yet
+**Legend: Status:**
+- ✅ Referenced. The page already has an `![...](images/...)` tag waiting for the file
+- ➕ To add. Image would help but no reference exists in the page yet
 
 All files go in `images/` and are referenced as `images/<name>.png`.
 
@@ -18,7 +18,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 ## Capture status (updated 2026-06-28)
 
-**Captured from the live manager** (via the fake-board harness — see bottom section). These are real 1920×1032 PNGs already in `images/`:
+**Captured from the live manager** (via the fake-board harness; see bottom section). These are real 1920×1032 PNGs already in `images/`:
 
 - `home-overview.png`, `home-new-board-detected.png`
 - `board-new-badge.png`, `board-configured.png`, `swap-export-config.png`
@@ -29,34 +29,34 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - `dcs-setup-dialog.png`, `dcs-setup-button.png` (= DCS Integration dialog, Installed)
 - `bms-driver-ready.png`, `bms-keyfile-dialog.png` (= Export to BMS dialog, 4 of 4 devices ready)
 - **VFT5 (captured with a real stick connected, 2026-06-28):** `vft5-firmware-page.png` / `firmware-page.png` (Connected, fw 1.0.0), `vft5-live-force.png` (Live force gauges + F-16 FLCS actuation presets), `vft5-profiles-page.png` (grip = Warthog, sim = DCS, "joy.cpl will show 7 buttons and 4 POV hats"), `vft5-buttons.png` (live grip button map + 4 POV hats)
-- **Windows joy.cpl (captured 2026-06-28):** `joycpl-ghost-joysticks.png` (Game Controllers list: AIM Ghost Joystick 1–4 + Viper Force Transducer, all OK), `vft5-joycpl.png` (VFT5 Test panel: X/Y axes, 7 buttons, POV hat)
-- **Multi-Display Management dialog (captured 2026-06-28, user opened it + added a 2nd monitor):** `mfd-detected-displays.png`, `bms-apply-displays.png`, `display-management-dialog.png` — full dialog (2 detected displays: NOVATEK primary + an 800×600 second monitor; 5 role dropdowns; APPLY DCS/BMS; launch-without-override warning). `mfd-assign-roles.png` — same dialog with Left MFD assigned to the 2nd display and its CALIBRATE active. `mfd-calibrate.png` — the CALIBRATE popup (X/Y offset, scale, step size, SHOW ALIGNMENT CROSSHAIR). The assignment was reverted afterward (never applied to DCS/BMS).
+- **Windows joy.cpl (captured 2026-06-28):** `joycpl-ghost-joysticks.png` (Game Controllers list: AIM Ghost Joystick 1-4 + Viper Force Transducer, all OK), `vft5-joycpl.png` (VFT5 Test panel: X/Y axes, 7 buttons, POV hat)
+- **Multi-Display Management dialog (captured 2026-06-28, user opened it + added a 2nd monitor):** `mfd-detected-displays.png`, `bms-apply-displays.png`, `display-management-dialog.png`. Full dialog (2 detected displays: NOVATEK primary + an 800×600 second monitor; 5 role dropdowns; APPLY DCS/BMS; launch-without-override warning). `mfd-assign-roles.png`. Same dialog with Left MFD assigned to the 2nd display and its CALIBRATE active. `mfd-calibrate.png`. The CALIBRATE popup (X/Y offset, scale, step size, SHOW ALIGNMENT CROSSHAIR). The assignment was reverted afterward (never applied to DCS/BMS).
 
-- **Captured 2026-06-28 (user staged DCS + a pot):** `test-calibrate-pot.png` (pot calibration dialog), `dcs-monitor-options.png` (DCS Options → System with Monitors = AIM MFDs), `swap-import-config.png` (wizard Identity step with **Import config from file…** — the real import entry point; the Swap page text was corrected to match).
+- **Captured 2026-06-28 (user staged DCS + a pot):** `test-calibrate-pot.png` (pot calibration dialog), `dcs-monitor-options.png` (DCS Options → System with Monitors = AIM MFDs), `swap-import-config.png` (wizard Identity step with **Import config from file…**. The real import entry point; the Swap page text was corrected to match).
 
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
-- `display-management-card.png` — cropped from `home-overview.png` (done).
-- `network-fix-banner.png` — **captured 2026-06-28** (user removed 192.168.100.1; banner reads "AIM network not configured", with adapter picker + Fix button).
-- `dcs-connected.png` — DCS "Connected" status doesn't exist yet (Task #127).
-- **Install flow (captured/produced 2026-06-28, user reinstalled):** `install-mode.png` (real — Select install mode, "Install for me only") and `install-wizard.png` (real — Select Destination, per-user path) are genuine captures. `install-firewall-prompt.png` is an **accurate SVG reproduction** (rendered to PNG via headless Chrome; validated against a real Windows firewall dialog) — the real prompt can't be re-triggered because the firewall rule for the manager's exe path already exists. There is **no** `install-uac-prompt` — the installer is per-user (`PrivilegesRequired=lowest`) and EV-signed, so the manager install shows no UAC; that step was removed from the Install page.
-- `bms-launch-without-override.png` — **captured 2026-06-28** (real BMS launcher, "Launch without applying overrides" ticked). The launcher formerly known as the FalconBMS Alternative Launcher is now the default BMS launcher; the wiki wording was updated from "Launch without any Setup override" to the launcher's actual label "Launch without applying overrides".
-- `bms-controllers-load.png` — **captured 2026-06-28** (in-sim Setup → Controllers, Invictus AIM F-16 keyfile loaded).
-- `bms-axis-assign.png` — **captured 2026-06-28** (BMS launcher AXIS ASSIGN tab; axes are assigned there, not in the keyfile — Assign-Axes-in-BMS page updated to match).
-- `rttclient-tray.png` — **intentionally skipped** (low value; a tray-icon shot). Not referenced by any page.
-- `firmware-flashing.png` — only capturable mid-flash (needs an actual firmware upload in progress).
+- `display-management-card.png`. Cropped from `home-overview.png` (done).
+- `network-fix-banner.png`: **captured 2026-06-28** (user removed 192.168.100.1; banner reads "AIM network not configured", with adapter picker + Fix button).
+- `dcs-connected.png`: DCS "Connected" status doesn't exist yet (Task #127).
+- **Install flow (captured/produced 2026-06-28, user reinstalled):** `install-mode.png` (real: Select install mode, "Install for me only") and `install-wizard.png` (real: Select Destination, per-user path) are genuine captures. `install-firewall-prompt.png` is an **accurate SVG reproduction** (rendered to PNG via headless Chrome; validated against a real Windows firewall dialog). The real prompt can't be re-triggered because the firewall rule for the manager's exe path already exists. There is **no** `install-uac-prompt`. The installer is per-user (`PrivilegesRequired=lowest`) and EV-signed, so the manager install shows no UAC; that step was removed from the Install page.
+- `bms-launch-without-override.png`: **captured 2026-06-28** (real BMS launcher, "Launch without applying overrides" ticked). The launcher formerly known as the FalconBMS Alternative Launcher is now the default BMS launcher; the wiki wording was updated from "Launch without any Setup override" to the launcher's actual label "Launch without applying overrides".
+- `bms-controllers-load.png`: **captured 2026-06-28** (in-sim Setup → Controllers, Invictus AIM F-16 keyfile loaded).
+- `bms-axis-assign.png`: **captured 2026-06-28** (BMS launcher AXIS ASSIGN tab; axes are assigned there, not in the keyfile: Assign-Axes-in-BMS page updated to match).
+- `rttclient-tray.png`: **intentionally skipped** (low value; a tray-icon shot). Not referenced by any page.
+- `firmware-flashing.png`. Only capturable mid-flash (needs an actual firmware upload in progress).
 - All 🔧 hardware photos and ✏️ wiring diagrams.
 
 > Note: the firmware (`Right Aft Console`) and pin-assign captures used the **`all` preset** of `mock_boards.py`, which announces this machine's two registered board UUIDs so they show green/configured. The wizard captures used `+ Add board`.
 
 ---
 
-## Already referenced in pages (✅ — these placeholders exist; drop the file in to fill them)
+## Already referenced in pages (✅. These placeholders exist; drop the file in to fill them)
 
 ### Home
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
-| `home-overview.png` | 📷 | ✅ | The manager open, ideally on the home page with boards connected and a clean layout — the "hero" shot | Boards online (real or mock); home/avionics page |
+| `home-overview.png` | 📷 | ✅ | The manager open, ideally on the home page with boards connected and a clean layout. The "hero" shot | Boards online (real or mock); home/avionics page |
 
 ### Install the Manager
 | File | Type | Status | What it shows | Capture conditions |
@@ -104,7 +104,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 |---|---|---|---|---|
 | `dcs-setup-button.png` | 📷 | ✅ | DCS Integration card listing detected DCS variants + install status | DCS installed + launched once (so Saved Games exists) |
 | `dcs-setup-dialog.png` | 📷 | ✅ | DCS Integration card after a successful install, green per-variant status | After clicking Install |
-| `dcs-connected.png` | 📷 | ✅ | DCS Integration card showing **Connected** status | ⚠️ NOT YET IMPLEMENTED — Connected/Waiting status is Task #127. Capture only after the manager is updated. |
+| `dcs-connected.png` | 📷 | ✅ | DCS Integration card showing **Connected** status | ⚠️ NOT YET IMPLEMENTED: Connected/Waiting status is Task #127. Capture only after the manager is updated. |
 
 ### Cockpit Displays in DCS
 | File | Type | Status | What it shows | Capture conditions |
@@ -122,7 +122,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 ---
 
-## Suggested additions (➕ — no reference in the page yet; add one if you want the shot)
+## Suggested additions (➕. No reference in the page yet; add one if you want the shot)
 
 ### What You Need
 | File | Type | What it shows | Notes |
@@ -140,7 +140,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 ### Load the Keyfile
 | File | Type | What it shows | Notes |
 |---|---|---|---|
-| `bms-launch-without-override.png` | 🖥️ | ✅ captured — BMS launcher with **"Launch without applying overrides"** ticked | done |
+| `bms-launch-without-override.png` | 🖥️ | ✅ captured: BMS launcher with **"Launch without applying overrides"** ticked | done |
 | `bms-controllers-load.png` | 🖥️ | BMS Setup → Controllers → Load, selecting Invictus AIM F-16.key | In BMS |
 
 ### Assign Axes in BMS
@@ -199,18 +199,18 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 **Summary:** there is no single "mimic mode" flag. But the manager's board
 discovery is a plain TCP protocol, so a small helper script can make fake
-boards appear online — enough to capture most of the manager-UI screenshots
+boards appear online. Enough to capture most of the manager-UI screenshots
 with no real hardware. A few states genuinely can't be faked.
 
 ### The fake-board helper
 
 `mock_boards.py` (kept in `C:\Users\Chris\Documents\aim-dev-tools\`, outside this
 repo) connects to the running manager on `127.0.0.1:8888` and pretends to be
-one or more boards. Stdlib only — no install needed to run it.
+one or more boards. Stdlib only. No install needed to run it.
 
 **Flow:**
 1. Launch the manager (any normal launch; add `--dev` to also un-hide the
-   Debug log / Deadband / Factory pages — see below).
+   Debug log / Deadband / Factory pages; see below).
 2. In a second terminal: `python mock_boards.py` (default preset = a NEW
    Sidewinder + NEW Phoenix + an UNCONFIGURED board).
 3. Screenshot the Network-page states, open the wizard, etc.
@@ -219,7 +219,7 @@ one or more boards. Stdlib only — no install needed to run it.
    the config push and "reboots," and the manager matches it to the registry
    entry it just wrote → the row turns green with the name you chose. This also
    lets you screenshot pin-assignment, auto-suggest, export, live view, and
-   swap export/import — all the configured-board screens.
+   swap export/import. All the configured-board screens.
 
 ### What each state needs
 
@@ -229,7 +229,7 @@ one or more boards. Stdlib only — no install needed to run it.
 | Network: green configured board | ✅ | `--preset configured` + run the real wizard |
 | Board wizard (open/name/panels) | ✅ | Open the wizard on a fake NEW board |
 | Pin assignment / auto-suggest / export | ✅ | After the wizard configures a fake board |
-| Live / Test view (static) | ✅ | Configured fake board (switch *movement* would need the script to also send `CTL:` messages — not built yet) |
+| Live / Test view (static) | ✅ | Configured fake board (switch *movement* would need the script to also send `CTL:` messages, not built yet) |
 | Swap export/import config | ✅ | Configured fake board + a second NEW one |
 | Display Management card + dialog | ✅ | Already works with no hardware; detected-displays list = your real monitors |
 | DCS card: Installed / Update available | ✅ | Run the real install (just a file copy), or place an older copy for the stale state |
@@ -247,5 +247,5 @@ one or more boards. Stdlib only — no install needed to run it.
 
 Launch with `--dev` (or triple-click the logo in-app) to un-hide developer
 pages: **Debug log**, **Deadband**, **Factory** calibration. Dev mode does NOT
-inject fake hardware or fake sim/connection states — those still come from the
+inject fake hardware or fake sim/connection states. Those still come from the
 real artifacts above. It's only useful if you want to document those dev pages.

@@ -1,6 +1,6 @@
 # Settings
 
-The Settings page controls how the manager behaves — interaction timing, sim connection, display preferences, and software updates. All settings take effect immediately and persist automatically. There is no Apply button.
+The Settings page controls how the manager behaves: interaction timing, sim connection, display preferences, and software updates. All settings take effect immediately and persist automatically. There is no Apply button.
 
 ![The Settings page showing the Interaction and Simulator sections](images/settings-page.png)
 
@@ -18,7 +18,7 @@ After you click a switch in the manager, it ignores incoming state updates from 
 
 **Momentary spring-return** *(default: 300 ms)*
 
-How long a spring-loaded knob position stays engaged before the manager releases it. Applies to controls like FUEL QTY TEST that have a momentary detent — the manager holds the position for this duration then returns automatically.
+How long a spring-loaded knob position stays engaged before the manager releases it. Applies to controls like FUEL QTY TEST that have a momentary detent. The manager holds the position for this duration then returns automatically.
 
 **Toggle spring-return** *(default: 500 ms)*
 

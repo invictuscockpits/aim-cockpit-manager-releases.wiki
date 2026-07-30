@@ -1,18 +1,18 @@
 # Cockpit Displays in DCS
 
-**What you'll do:** assign each of your secondary monitors to a cockpit display role — MFD, DED, RWR, EHSI, or HUD — so DCS draws the right view on the right screen automatically.
+**What you'll do:** assign each of your secondary monitors to a cockpit display role, MFD, DED, RWR, EHSI, or HUD, so DCS draws the right view on the right screen automatically.
 
 ## Before you begin
 
 - The DCS integration is installed. See [[Set Up DCS]].
 - Your secondary monitors (MFD screens, DED panel, etc.) are connected and Windows recognizes them.
-- DCS World is **not running** while you configure the layout — DCS reads its monitor setup on launch, so changes only take effect after a restart.
+- DCS World is **not running** while you configure the layout: DCS reads its monitor setup on launch, so changes only take effect after a restart.
 
 ## How it works
 
-DCS uses a monitor layout file (`MonitorSetup.lua`) to know which desktop coordinates to use for each cockpit view. The manager generates this file from your assignments and saves it directly into your DCS Saved Games folder. After applying, you pick the layout in DCS Options and restart — no manual file editing required.
+DCS uses a monitor layout file (`MonitorSetup.lua`) to know which desktop coordinates to use for each cockpit view. The manager generates this file from your assignments and saves it directly into your DCS Saved Games folder. After applying, you pick the layout in DCS Options and restart. No manual file editing required.
 
-Each display role is rendered into a **centered square** within its assigned monitor. Because the F-16C's MFD is a 1:1 aspect ratio, this means a widescreen or 4:3 monitor will have black bars on the sides — that's correct and expected behavior.
+Each display role is rendered into a **centered square** within its assigned monitor. Because the F-16C's MFD is a 1:1 aspect ratio, this means a widescreen or 4:3 monitor will have black bars on the sides. That's correct and expected behavior.
 
 ## Steps
 
@@ -26,7 +26,7 @@ The **Multi-Display Management** dialog opens.
 
 ### 2. Identify your monitors
 
-The top section — **1. DETECTED DISPLAYS** — lists every monitor Windows knows about, showing the name, resolution, position, and refresh rate.
+The top section, **1. DETECTED DISPLAYS**, lists every monitor Windows knows about, showing the name, resolution, position, and refresh rate.
 
 If you're not sure which physical monitor corresponds to which entry in the list, click **FLASH** next to it. A full-screen green window appears on that monitor so you can identify it at a glance. Close it by clicking anywhere on it or pressing Escape.
 
@@ -60,7 +60,7 @@ Once a monitor is assigned to a role, the **CALIBRATE** button for that role bec
 
 ### 5. Apply the DCS setup
 
-Click **APPLY DCS SETUP**. The manager writes a `MonitorSetup.lua` file to your DCS Saved Games folder and — if you assigned the RWR display — applies an aircraft patch file that enables the RWR viewport in DCS.
+Click **APPLY DCS SETUP**. The manager writes a `MonitorSetup.lua` file to your DCS Saved Games folder and, if you assigned the RWR display, applies an aircraft patch file that enables the RWR viewport in DCS.
 
 A confirmation dialog appears telling you exactly what to do next in DCS.
 
@@ -75,11 +75,11 @@ Open DCS World and go to **Options → System**.
 ![DCS Options → System showing AIM MFDs in the Monitors dropdown](images/dcs-monitor-options.png)
 
 > [!IMPORTANT]
-> You must do this step every time you change which monitors are assigned — DCS won't pick up a new layout file until you select it in Options and restart.
+> You must do this step every time you change which monitors are assigned: DCS won't pick up a new layout file until you select it in Options and restart.
 
 ## Check it worked
 
-Load into the F-16C in DCS. Each assigned monitor should show its cockpit display. The view fills a centered square on the screen — black bars on the sides of the monitor are normal and expected.
+Load into the F-16C in DCS. Each assigned monitor should show its cockpit display. The view fills a centered square on the screen. Black bars on the sides of the monitor are normal and expected.
 
 The **DISPLAY MANAGEMENT** card on the home page shows how many roles are assigned and how many monitors were detected. After applying, the dialog's status line reads **DCS displays: installed**.
 
@@ -87,12 +87,12 @@ The **DISPLAY MANAGEMENT** card on the home page shows how many roles are assign
 
 | Problem | Fix |
 |---|---|
-| Monitors don't appear after clicking Apply DCS Setup | Make sure you completed step 6 — selected "AIM MFDs" in DCS Options → System and restarted DCS. |
+| Monitors don't appear after clicking Apply DCS Setup | Make sure you completed step 6. Selected "AIM MFDs" in DCS Options → System and restarted DCS. |
 | A display is on the wrong monitor | Reopen the dialog, change the dropdown for that role, click Apply DCS Setup again, then restart DCS. |
 | Display appears in the wrong spot on the screen | Open the Calibrate popup for that role and nudge the dx/dy values. |
-| "DCS displays: update available" badge appears on the card | Click Setup displays and click Apply DCS Setup again — your layout changed since the last time you applied. |
-| RWR display doesn't show up in DCS | The RWR needs an aircraft file patch, applied automatically when you click Apply DCS Setup — look for the confirmation note in the dialog. If it reports **no F-16C module was found**, your DCS is probably on a different drive: open the **DCS Integration** card, click **Set folder…**, and pick your main DCS folder (the one with `Mods` and `bin`). If the patch can't be written, restart the **manager** (not DCS) as Administrator — DCS installs under Program Files, which is write-protected. |
-| FLASH button doesn't help — no monitor lights up | The monitor may be turned off or Windows may not see it. Check your display connections and try Windows Settings → Display to verify it's detected. |
+| "DCS displays: update available" badge appears on the card | Click Setup displays and click Apply DCS Setup again. Your layout changed since the last time you applied. |
+| RWR display doesn't show up in DCS | The RWR needs an aircraft file patch, applied automatically when you click Apply DCS Setup. Look for the confirmation note in the dialog. If it reports **no F-16C module was found**, your DCS is probably on a different drive: open the **DCS Integration** card, click **Set folder…**, and pick your main DCS folder (the one with `Mods` and `bin`). If the patch can't be written, restart the **manager** (not DCS) as Administrator: DCS installs under Program Files, which is write-protected. |
+| FLASH button doesn't help. No monitor lights up | The monitor may be turned off or Windows may not see it. Check your display connections and try Windows Settings → Display to verify it's detected. |
 
 ---
 

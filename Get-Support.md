@@ -6,10 +6,10 @@ If you've worked through the relevant troubleshooting steps and still have a pro
 
 ## Before you contact support
 
-Check the [[Troubleshooting]] page first — it covers the most common issues and is faster than waiting for a reply.
+Check the [[Troubleshooting]] page first. It covers the most common issues and is faster than waiting for a reply.
 
 Also check:
-- The manager's own status messages — hover any status badge or control for a tooltip with more detail.
+- The manager's own status messages. Hover any status badge or control for a tooltip with more detail.
 - The GitHub releases page for known issues in the current version.
 
 ---
@@ -25,7 +25,7 @@ When you write in, include:
 - Your **board type** (Sidewinder or Phoenix) and **firmware version** (shown on the Firmware page)
 - Which **sim** you're using (DCS, BMS, or both) and the version
 - A description of what you expected to happen and what actually happened
-- Any error messages — copy the text exactly, or take a screenshot
+- Any error messages. Copy the text exactly, or take a screenshot
 
 ---
 

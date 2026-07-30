@@ -15,7 +15,7 @@
 
 ## How BMS integration works
 
-BMS reads cockpit inputs from HID joystick devices — not from the network directly. The manager creates up to three **AIM Ghost Joystick** virtual devices on your PC, then generates a keyfile (`Invictus AIM F-16.key`) that maps every cockpit control to a button or axis on one of those virtual devices. Your physical boards send button presses over the network to the manager, which forwards them to the virtual joysticks, which BMS reads as standard controller input.
+BMS reads cockpit inputs from HID joystick devices, not from the network directly. The manager creates up to three **AIM Ghost Joystick** virtual devices on your PC, then generates a keyfile (`Invictus AIM F-16.key`) that maps every cockpit control to a button or axis on one of those virtual devices. Your physical boards send button presses over the network to the manager, which forwards them to the virtual joysticks, which BMS reads as standard controller input.
 
 ---
 
@@ -29,7 +29,7 @@ On the manager home page, find the **BMS KEYFILE** card and click **Setup BMS ke
 
 ### 2. Install the driver (first time only)
 
-The top section of the dialog shows the **AIM GHOST JOYSTICKS** status. If it reads **Not installed**, click **Install driver**. Windows will ask for administrator permission — this is required to install the device driver.
+The top section of the dialog shows the **AIM GHOST JOYSTICKS** status. If it reads **Not installed**, click **Install driver**. Windows will ask for administrator permission. This is required to install the device driver.
 
 After the driver installs, click **Create [N] devices** to create the virtual joystick instances the catalog needs (usually 3 for a full F-16C setup).
 
@@ -47,8 +47,8 @@ If you use a different BMS key layout as your base, click **Browse…** and sele
 
 Click **Run export**. The manager does two things:
 
-1. **Pins the device order** — writes `DeviceSorting.txt` in your BMS config folder so BMS always sees the AIM Ghost Joysticks at the correct device numbers. A timestamped backup of your existing file is made automatically.
-2. **Generates the keyfile** — writes `Invictus AIM F-16.key` to `[BMS install]\User\Config\`.
+1. **Pins the device order**. Writes `DeviceSorting.txt` in your BMS config folder so BMS always sees the AIM Ghost Joysticks at the correct device numbers. A timestamped backup of your existing file is made automatically.
+2. **Generates the keyfile**. Writes `Invictus AIM F-16.key` to `[BMS install]\User\Config\`.
 
 The result pane shows what was written. A green border means success.
 
@@ -57,13 +57,13 @@ The result pane shows what was written. A green border means success.
 
 ### 5. Load the keyfile in BMS
 
-Open the BMS Launcher and load the keyfile in the Controllers setup. See [[Load the Keyfile]] for the exact steps — including the critical launch setting that keeps your bindings from being overwritten every time you start BMS.
+Open the BMS Launcher and load the keyfile in the Controllers setup. See [[Load the Keyfile]] for the exact steps, including the critical launch setting that keeps your bindings from being overwritten every time you start BMS.
 
 ---
 
 ## Keeping the keyfile current
 
-Any time you add controls, change pin assignments, or update the manager to a new version, the **BMS KEYFILE** card will show **Update available**. Open the dialog and run the export again — the process is identical to the first time.
+Any time you add controls, change pin assignments, or update the manager to a new version, the **BMS KEYFILE** card will show **Update available**. Open the dialog and run the export again. The process is identical to the first time.
 
 ---
 
