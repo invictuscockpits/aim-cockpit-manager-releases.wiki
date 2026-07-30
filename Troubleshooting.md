@@ -16,11 +16,9 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 
 ## Boards worked before, then vanished after a reboot
 
-If your PC has Hyper-V, WSL (Windows Subsystem for Linux), VMware, or VirtualBox installed, Windows creates extra, invisible "virtual" network adapters. Each one grabs its own block of addresses — and sometimes one grabs the cockpit's block, `192.168.100.x`. When that happens, Windows can deliver cockpit traffic to the virtual adapter, which leads nowhere, even though everything else about your setup is correct.
+If Hyper-V, WSL, or a VM hypervisor is installed, its virtual switch (`vEthernet` / `VMnet` adapters in `ipconfig`) claims its own subnet — and Hyper-V's **Default Switch picks a new random subnet at every boot**. When it lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows can route board traffic into the virtual switch instead of the cockpit NIC. Your configuration still looks correct — `192.168.100.1` bound, manager **Listening** — but boards don't appear.
 
-Hyper-V picks new addresses every time Windows starts, so this can strike out of nowhere: the cockpit works for weeks, then one reboot breaks it.
-
-**Check:** run `ipconfig` in a terminal and look at every adapter named `vEthernet` (or mentioning VMware / VirtualBox). If one of them shows an address starting with `192.168.100.`, you've found the problem. See the **Virtual adapters** section of [[Set Up the Cockpit Network]] for two easy fixes. From manager v1.4.0, the Network page warns you about this automatically.
+**Check:** `ipconfig` — any `vEthernet` or `VMnet` adapter holding a `192.168.100.x` address is the conflict. Fixes (route metric, re-homing the switch, or disabling the adapter) are in the **Virtual adapters** section of [[Set Up the Cockpit Network]]. From manager v1.4.0, the Network page flags this automatically.
 
 ---
 

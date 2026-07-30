@@ -82,7 +82,7 @@ Work through these checks in order:
 
 **3. Right adapter.** The `192.168.100.1` address has to be on the adapter that's physically connected to the cockpit switch, not a virtual adapter or your Wi-Fi. Run `ipconfig` in a terminal and look for `192.168.100.1` under the correct adapter.
 
-**4. Virtual adapters.** If your PC has Hyper-V, WSL, VMware, or VirtualBox installed, one of their invisible network adapters may have taken over the cockpit's addresses. See the next section.
+**4. Virtual adapters.** Hyper-V / WSL / VM virtual switches can land on `192.168.100.x` and hijack the cockpit subnet. See the next section.
 
 **5. Windows Firewall.** If you dismissed the firewall prompt when the manager first launched, port 8888 inbound may be blocked. Check **Windows Defender Firewall → Allow an app through Windows Firewall** and make sure **AIM Cockpit Manager** is checked for **Private networks**.
 
@@ -90,25 +90,29 @@ Work through these checks in order:
 
 ## Virtual adapters (Hyper-V, WSL, VMware, VirtualBox)
 
-Some Windows features (Hyper-V, WSL) and virtual-machine programs (VMware, VirtualBox) quietly create **extra, invisible network adapters**. You can spot them in `ipconfig` — they have names like `vEthernet (Default Switch)` and don't correspond to any real port on your PC.
+Hyper-V's **Default Switch** (and the WSL NAT) picks a random private subnet at every boot; VMware / VirtualBox host-only networks sit wherever you configured them. If one lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows may route board traffic into the virtual switch — where it dead-ends. Because the Default Switch re-rolls per boot, the classic symptom is *"worked for weeks, broke after a reboot"* with a configuration that still looks correct.
 
-Each of these grabs its own block of addresses, and sometimes one grabs the cockpit's block: `192.168.100.x`. Windows then sees two roads to the cockpit addresses and may send your board traffic down the virtual one — which leads nowhere. Everything *looks* right (`192.168.100.1` is set, the manager says Listening), but boards never appear.
+From manager v1.4.0, the Network page warns you and names the offending adapter automatically.
 
-Hyper-V picks a **new random block every time Windows starts**, so your cockpit can work fine for weeks and then stop after a reboot. From manager v1.4.0, the Network page shows a warning naming the adapter when this happens.
+**Check which interface owns the cockpit subnet:**
 
-**To check:** run `ipconfig` and look at every `vEthernet` (or VMware / VirtualBox) adapter. If one shows an IPv4 address starting with `192.168.100.`, that's the conflict.
+```powershell
+Get-NetRoute -DestinationPrefix 192.168.100.0/24 | Format-Table InterfaceAlias, RouteMetric
+```
 
-**Fix — pick whichever suits you:**
+(Or just scan `ipconfig` for a `vEthernet` / `VMnet` adapter holding a `192.168.100.x` address.)
 
-1. **Tell Windows to always prefer your real network port** (recommended — permanent, and Hyper-V / WSL keep working). Open an Administrator PowerShell and run this, replacing `Ethernet` with your cockpit adapter's name:
+**Fixes, in order of preference:**
+
+1. **Prefer the cockpit NIC.** Lower its interface metric so it wins the route (admin PowerShell; lower metric = higher priority; Hyper-V and WSL keep working):
 
     ```powershell
     Set-NetIPInterface -InterfaceAlias "Ethernet" -InterfaceMetric 5
     ```
 
-    The number is a priority — lower wins. Your real port becomes the preferred road for cockpit traffic.
+2. **Re-home the virtual network.** For switches you created yourself, rebuild the NAT on a range outside `192.168.100.0/24` (e.g. `192.168.200.0/24`). The auto-generated Default Switch can't be pinned — use the metric fix for that one.
 
-2. **Turn the virtual adapter off while flying** (simplest if you rarely use Hyper-V or WSL). Press `Win + R`, type `ncpa.cpl`, press Enter, right-click the `vEthernet` adapter and choose **Disable**. Re-enable it the same way when you need it again.
+3. **Disable the vEthernet adapter** (`ncpa.cpl` → right-click → *Disable*) while using the cockpit, if you rarely need the hypervisor.
 
 ---
 
