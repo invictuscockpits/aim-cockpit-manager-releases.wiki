@@ -88,6 +88,22 @@ Work through these checks in order:
 
 **6. Still nothing?** See [[Troubleshooting]] for deeper steps.
 
+## Internet and the cockpit on one Ethernet port
+
+The recommended setup is two adapters: one for internet, one dedicated to the cockpit switch. If your PC has a single Ethernet port that must carry both, read this first.
+
+The Fix button *adds* `192.168.100.1` as a second address next to your existing one; it doesn't replace anything. On many setups internet keeps working afterward. But with two addresses on one adapter, Windows sometimes picks the cockpit address as the "from" address for internet traffic, and most home routers drop traffic that isn't from their own address range. The symptom: internet dies as soon as the cockpit address is added, and comes back when you remove it.
+
+Two ways to solve it, best first:
+
+1. **Add a second Ethernet port.** A USB Ethernet adapter (about $15) becomes the dedicated cockpit port, your motherboard port keeps the internet, and the two never interact. This is the setup everything else in this guide assumes.
+
+2. **Move your router's network to `192.168.100.x`** (advanced, but proven by a cockpit builder). Everything, internet and boards, then shares one network:
+   - Change the router's LAN range to `192.168.100.x`, and make sure the router itself is NOT at `192.168.100.1` (many default to `.1`; move it to something like `.254`).
+   - Reserve `192.168.100.1` for your PC in the router's DHCP settings, so the PC always gets the address the boards call home to.
+   - Keep the router's DHCP pool away from the board addresses: the manager assigns boards static addresses starting at `192.168.100.11` and counting up. A pool like `.200`-`.250` leaves plenty of room for phones and laptops while staying clear. (Your boards' assigned addresses are listed on the Network page.)
+   - Plug the cockpit's PoE switch into the router. Boards, PC, and internet now share the network, and the manager's Fix banner should report everything healthy.
+
 ## Virtual adapters (Hyper-V, WSL, VMware, VirtualBox)
 
 Hyper-V's **Default Switch** (and the WSL NAT) picks a random private subnet at every boot; VMware / VirtualBox host-only networks sit wherever you configured them. If one lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows may route board traffic into the virtual switch, where it dead-ends. Because the Default Switch re-rolls per boot, the classic symptom is *"worked for weeks, broke after a reboot"* with a configuration that still looks correct.

@@ -8,7 +8,7 @@ Before you install the manager or plug anything in, make sure you have everythin
 - **Two network adapters**: one for your internet connection (Wi-Fi is fine), and one **wired Ethernet adapter** dedicated to the cockpit boards. Most desktop PCs already have a built-in Ethernet port; a USB-to-Ethernet adapter works if you don't have a spare port.
 
 > [!IMPORTANT]
-> The cockpit network runs on its own isolated subnet. Your cockpit Ethernet adapter must be separate from your internet adapter. If they share the same adapter or the same switch as your router, board discovery will not work.
+> The cockpit network runs on its own subnet, and the cleanest setup keeps it on its own Ethernet adapter, separate from your internet connection. A USB Ethernet adapter (about $15) is an easy way to add a dedicated cockpit port. If your PC has only one Ethernet port and you need internet on it too, it can be made to work: see **Internet and the cockpit on one Ethernet port** in [[Set Up the Cockpit Network]].
 
 ## Network gear
 
