@@ -8,7 +8,7 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 
 - Confirm the PoE switch provides **802.3at** power. AIM boards require 802.3at. They are not compatible with 802.3af-only switches.
 - Check the switch link light for the port the board is plugged into. No link light = cable or port issue.
-- Confirm the PC's cockpit network adapter has the correct static IP (`192.168.100.1`). Use the manager's **Fix it for me** button on the Network page if the adapter isn't configured yet. See [[Set Up the Cockpit Network]].
+- Confirm the PC's cockpit network adapter has the correct static IP (`10.24.6.1`). Use the manager's **Fix it for me** button on the Network page if the adapter isn't configured yet. See [[Set Up the Cockpit Network]].
 - If your PC has Hyper-V, WSL, VMware, or VirtualBox installed, a virtual network adapter may have taken over the cockpit's addresses; see the next section.
 - Power-cycle the board. Hold until the link light returns, then wait 10-15 seconds for the board to boot and announce itself.
 
@@ -16,9 +16,9 @@ Quick-reference for common problems. Each section links to the relevant wiki pag
 
 ## Boards worked before, then vanished after a reboot
 
-If Hyper-V, WSL, or a VM hypervisor is installed, its virtual switch (`vEthernet` / `VMnet` adapters in `ipconfig`) claims its own subnet, and Hyper-V's **Default Switch picks a new random subnet at every boot**. When it lands on `192.168.100.x`, two interfaces claim the cockpit subnet and Windows can route board traffic into the virtual switch instead of the cockpit NIC. Your configuration still looks correct, `192.168.100.1` bound, manager **Listening**, but boards don't appear.
+If Hyper-V, WSL, or a VM hypervisor is installed, its virtual switch (`vEthernet` / `VMnet` adapters in `ipconfig`) claims its own subnet, and Hyper-V's **Default Switch picks a new random subnet at every boot**. When it lands on `10.24.6.x`, two interfaces claim the cockpit subnet and Windows can route board traffic into the virtual switch instead of the cockpit NIC. Your configuration still looks correct, `10.24.6.1` bound, manager **Listening**, but boards don't appear.
 
-**Check:** `ipconfig`. Any `vEthernet` or `VMnet` adapter holding a `192.168.100.x` address is the conflict. Fixes (subnet reservation, re-homing the switch, or disabling the adapter) are in the **Virtual adapters** section of [[Set Up the Cockpit Network]]. From manager v1.4.0, the Network page flags this automatically, and running **Fix** installs a permanent subnet reservation that prevents it entirely.
+**Check:** `ipconfig`. Any `vEthernet` or `VMnet` adapter holding a `10.24.6.x` address is the conflict. Fixes (subnet reservation, re-homing the switch, or disabling the adapter) are in the **Virtual adapters** section of [[Set Up the Cockpit Network]]. From manager v1.5.0, the Network page flags this automatically, and running **Fix** installs a permanent subnet reservation that prevents it entirely.
 
 ---
 

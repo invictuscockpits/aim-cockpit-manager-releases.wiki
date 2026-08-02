@@ -22,7 +22,7 @@ Not currently. DCS World and Falcon BMS are the supported sims. MSFS, X-Plane, a
 
 **How many boards can I connect?**
 
-There's no hard limit imposed by the software. Practical limits come from your PoE switch port count and the 192.168.100.0/24 subnet (up to 253 devices). Most F-16C builds use 4-8 Sidewinder and Phoenix boards.
+There's no hard limit imposed by the software. Practical limits come from your PoE switch port count and the 10.24.6.0/24 subnet (up to 253 devices). Most F-16C builds use 4-8 Sidewinder and Phoenix boards.
 
 ---
 
