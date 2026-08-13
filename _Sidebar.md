@@ -5,6 +5,7 @@
 
 ## Connect Your Cockpit
 - [[Set Up the Cockpit Network]]
+- [[Network Health]]
 - [[Add Your First Board]]
 - [[Assign Controls to Pins]]
 - [[Test and Calibrate]]
@@ -27,6 +28,11 @@
 
 ## VFT5 Side-Stick
 - [[VFT5 Side-Stick]]
+
+## Session Tools
+- [[Hot Start]]
+- [[Display Layout]]
+- [[Backups]]
 
 ## Keeping Updated
 - [[Update the Manager]]
