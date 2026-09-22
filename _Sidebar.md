@@ -34,6 +34,9 @@
 - [[Display Layout]]
 - [[Backups]]
 
+## Open Hardware
+- [[Open Hardware]]
+
 ## Keeping Updated
 - [[Update the Manager]]
 - [[Update Board Firmware]]

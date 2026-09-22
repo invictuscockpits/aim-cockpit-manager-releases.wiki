@@ -34,6 +34,7 @@ The **AIM network** is the backbone of your Invictus cockpit. Each panel board (
 | Set up Falcon BMS | [[Set Up Falcon BMS]] |
 | Put displays on extra monitors | [[Cockpit Displays in DCS]] or [[Cockpit Displays in BMS]] |
 | Set up my VFT5 stick | [[VFT5 Side-Stick]] |
+| Use my own Arduino, Teensy, Pico or ESP32 | [[Open Hardware]] |
 | Wire indicator lights or segment displays | [[Indicator and Caution Lights]] |
 | Fix something that's not working | [[Troubleshooting]] |
 | Update the manager or board firmware | [[Update the Manager]] |
