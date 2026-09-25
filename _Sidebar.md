@@ -8,6 +8,7 @@
 - [[Network Health]]
 - [[Add Your First Board]]
 - [[Assign Controls to Pins]]
+- [[Resistor Ladder Rotary Switches]]
 - [[Test and Calibrate]]
 - [[Swap or Replace a Board]]
 
@@ -36,7 +37,6 @@
 
 ## Open Hardware
 - [[Open Hardware]]
-- [[Resistor Ladder Rotary Switches]]
 
 ## Keeping Updated
 - [[Update the Manager]]

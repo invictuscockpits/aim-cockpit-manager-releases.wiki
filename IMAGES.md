@@ -56,7 +56,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 ### Home
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
-| `home-overview.png` | 📷 | ✅ | The manager open, ideally on the home page with boards connected and a clean layout. The "hero" shot | Boards online (real or mock); home/avionics page |
+| `home-overview.png` | 📷 | ✅ | The Home page: airframe and simulator selectors plus the integration cards (re-captured 2026-09-25) | Home page |
 
 ### Install the Manager
 | File | Type | Status | What it shows | Capture conditions |
@@ -74,29 +74,32 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
 | `board-new-badge.png` | 📷 | ✅ | Network page, a board row with a **NEW** badge | A freshly-booted, never-configured board on the network (or mock) |
-| `board-wizard-open.png` | 📷 | ✅ | Board setup wizard, first screen | Open the wizard on a NEW/UNCONFIGURED board |
-| `board-wizard-name.png` | 📷 | ✅ | Wizard board-name entry field | Wizard, name step |
-| `board-wizard-panels.png` | 📷 | ✅ | Wizard panel-selection screen with cockpit zones + checkboxes | Wizard, panel-pick step |
-| `board-configured.png` | 📷 | ✅ | Network page, a configured board with a **green status dot** and its name | A saved, configured board (or mock) |
+| `board-wizard-open.png` | 📷 | ✅ | Board setup wizard, Identity step (re-captured 2026-09-25, same shot as board-wizard-name) | Open the wizard on a board |
+| `board-wizard-name.png` | 📷 | ✅ | Wizard Identity step: type, aircraft, name, IP with Suggest (re-captured 2026-09-25) | Wizard, Identity step |
+| `board-wizard-panels.png` | 📷 | ✅ | Wizard Panels step with pin counts and the **already on** tag (re-captured 2026-09-25) | Wizard, Panels step |
 
 ### Assign Controls to Pins
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
-| `pin-assign-panel-view.png` | 📷 | ✅ | Panel control list with a **pin** field next to each control | Configured board → open a panel's pin-assignment view |
-| `pin-assign-autosuggest.png` | 📷 | ✅ | The **Auto-suggest** button and resulting filled-in pin numbers | Same view, after clicking Auto-suggest |
-| `pin-assign-export.png` | 📷 | ✅ | The **Export Pin List** button and a sample exported pin-list document | After exporting a pin list |
+| `pin-assign-panel-view.png` | 📷 | ✅ | Wizard Pins step with a dropdown per pin and the GPIO/ADC counters (re-captured 2026-09-25) | Board → Edit → 3. Pins |
+| `pin-assign-export.png` | 📷 | ✅ | Wizard Review step with **Export pinout**, Save and Save & Upload (re-captured 2026-09-25, same shot as board-wizard-review) | Board → Edit → 4. Review |
 
 ### Test and Calibrate
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
-| `test-live-view.png` | 📷 | ✅ | Live panel view: switch states + pot position bars | Live/Test view of a panel (real hardware ideal so values are real) |
-| `test-calibrate-pot.png` | 📷 | ✅ | Pot calibration dialog incl. the **Reverse direction** toggle + Raw min/max/Current/Span readout (re-captured 2026-06-29 after adding the toggle) | Right-click a pot in live view → **Calibrate range** |
+| `test-live-view.png` | 📷 | ✅ | Console Panels with a panel expanded: Wired to and Live columns (re-captured 2026-09-25) | Avionics → Console Panels |
+| `board-detail.png` | 📷 | ✅ | A configured AIM board's page: status, Edit, Export pinout, Export config, panels (captured 2026-09-25) | Network page → click a board |
+| `resistor-ladder.png` | 🖼️ | ✅ | Schematic of a resistor-ladder rotary (drawn 2026-09-25) | Generated |
+| `ladder-wizard-wiring.png` | 📷 | ✅ | Pins step rows with the **One analog input** wiring choice (captured 2026-09-25) | Board → Edit → 3. Pins, a rotary |
+| `ladder-calibrate-menu.png` | 📷 | ✅ | Console Panels row menu with **Calibrate positions…** (captured 2026-09-25) | ⋯ on a ladder rotary |
+| `ladder-calibrate-dialog.png` | 📷 | ✅ | The Calibrate positions dialog with one position captured (captured 2026-09-25) | ⋯ → Calibrate positions… |
+| `test-calibrate-pot.png` | 📷 | ✅ | Pot calibration dialog incl. the **Reverse direction** toggle + Raw min/max/Current/Span readout (re-captured 2026-06-29 after adding the toggle) | ⋯ on a pot in Console Panels → **Calibrate range…** |
 
 ### Swap or Replace a Board
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
-| `swap-export-config.png` | 📷 | ✅ | **Export Config** button on a configured board's detail panel | Configured board detail view |
-| `swap-import-config.png` | 📷 | ✅ | **Import Config** button on a NEW board's row | NEW/UNCONFIGURED board |
+| `swap-export-config.png` | 📷 | ✅ | A configured board's page with **Export config** (re-captured 2026-09-25, same shot as board-detail) | Network page → click a board |
+| `swap-import-config.png` | 📷 | ✅ | Wizard Identity step with **Import config from file…** (re-captured 2026-09-25) | Wizard, Identity step |
 | `network-recently-deleted.png` | 📷 | ✅ | Recently Deleted dialog: a soft-deleted board with **Restore** + **Empty trash** | Network page → delete a board → click **Recently deleted** (captured 2026-06-29) |
 
 ### Set Up DCS
