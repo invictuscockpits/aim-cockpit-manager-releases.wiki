@@ -36,6 +36,7 @@
 
 ## Open Hardware
 - [[Open Hardware]]
+- [[Resistor Ladder Rotary Switches]]
 
 ## Keeping Updated
 - [[Update the Manager]]
