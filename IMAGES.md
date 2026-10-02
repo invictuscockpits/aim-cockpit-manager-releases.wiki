@@ -34,6 +34,8 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 
 - **Captured 2026-06-28 (user staged DCS + a pot):** `test-calibrate-pot.png` (pot calibration dialog), `dcs-monitor-options.png` (DCS Options → System with Monitors = AIM MFDs), `swap-import-config.png` (wizard Identity step with **Import config from file…**. The real import entry point; the Swap page text was corrected to match).
 
+- **Captured 2026-10-01 for 2.2.0 (live manager, PrintWindow; the dialog rendered from its own QML with a simulated Mega):** `console-panels-backlight.png` (Console Panels top with the Backlight slider at 60%), `open-hardware-backlight-pin.png` (Nano Test wizard Pins step, AVTR PANEL BACKLIGHT on pin 9; wizard cancelled, nothing saved), `open-hardware-rs485-connection.png` (Connection dialog with the EXPERIMENTAL tag, Mega set as a node at address 1).
+
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
 - `display-management-card.png`. Cropped from `home-overview.png` (done).
