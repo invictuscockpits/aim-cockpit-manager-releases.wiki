@@ -37,7 +37,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 - **Captured 2026-10-01 for 2.2.0 (live manager, PrintWindow; the dialog rendered from its own QML with a simulated Mega):** `console-panels-backlight.png` (Console Panels top with the Backlight slider at 60%), `open-hardware-backlight-pin.png` (Nano Test wizard Pins step, AVTR PANEL BACKLIGHT on pin 9; wizard cancelled, nothing saved), `open-hardware-rs485-connection.png` (Connection dialog with the EXPERIMENTAL tag, Mega set as a node at address 1).
 
 - **Rendered 2026-10-29 for 2.6.0 (offscreen renders of the 2.6.0 QML with sample data; the harnesses load Segoe UI and Segoe UI Emoji so plain controls look as they do on Windows; scripts in `%TEMP%\masktest`: check_instruments.py, check_consoles.py, check_update_popup.py, check_align_dialog.py, cropped on the cards' own edges):** `instruments-page.png` (top of Instruments: Manual Trim, Speed Brake), `instruments-engine.png` (ENGINE INSTRUMENTS on an AIM board: RPM mechanical with pins and Calibrate, FTIT waiting, Fuel Flow on Screen with the Invictus FFI card), `instruments-display-card.png` (the Invictus FFI card: SHOWS, White blocks, Align, Update firmware), `instruments-display-diy-locked.png` (a DIY DED waiting for the key), `instruments-caution.png` (the caution panel card, unconfigured, four cells lit), `instruments-align.png` (Align the FFI at 86%, moved 3 right and 2 up), `update-whats-new.png` (the update window with the 2.6.0 notes). **Replaced:** `test-live-view.png` (Console Panels as cards: tabs, closed cards, EXT LIGHTING open), `console-panels-backlight.png` (title, toolbar with Backlight, console tabs), `open-hardware-locked.png` (the page now titled Open Hardware).
-- **Needs Chris (DCS):** `dcs-monitor-options.png` still shows **AIM MFDs**; recapture DCS Options → System with Monitors on **AIM Displays** after applying the 2.6.0 DCS setup.
+- **Captured 2026-10-30 by Chris (DCS, 2.6.0 setup applied):** `dcs-monitor-options.png` replaced: DCS Options → System with Monitors on **AIM Displays**.
 
 **Still outstanding** (could not be captured headlessly / need real artifacts):
 
@@ -120,7 +120,7 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 | `display-management-card.png` | 📷 | ✅ | DISPLAY MANAGEMENT card on the home page | Home page |
 | `mfd-detected-displays.png` | 📷 | ✅ | Multi-Display dialog, **1. DETECTED DISPLAYS** list with FLASH buttons | Open the display dialog (multi-monitor PC shows best) |
 | `mfd-assign-roles.png` | 📷 | ✅ | **2. ASSIGN ROLES** section, dropdown per role | Same dialog |
-| `dcs-monitor-options.png` | 🖥️ | ✅ | DCS Options → System with **AIM MFDs** in the Monitors dropdown | In DCS after applying a layout |
+| `dcs-monitor-options.png` | 🖥️ | ✅ | DCS Options → System with **AIM Displays** in the Monitors dropdown (recaptured 2026-10-30) | In DCS after applying a layout |
 
 ### Set Up Falcon BMS
 | File | Type | Status | What it shows | Capture conditions |
