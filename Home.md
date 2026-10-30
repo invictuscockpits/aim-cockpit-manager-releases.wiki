@@ -39,6 +39,7 @@ Pick your airframe and simulator on the **Home** page first. Everything else fol
 | Put displays on extra monitors | [[Cockpit Displays in DCS]] or [[Cockpit Displays in BMS]] |
 | Set up my VFT5 stick | [[VFT5 Side-Stick]] |
 | Use my own Arduino, Teensy, Pico or ESP32 | [[Open Hardware]] |
+| Pick how each gauge is built, set up a DED, PFLD or FFI screen, or align a screen with its bezel | [[Instruments]] |
 | Drive gauge needles, the UHF readouts or a fuel flow screen from my own boards | [[Open Hardware]] |
 | Wire a rotary switch to one input instead of one pin per position | [[Resistor Ladder Rotary Switches]] |
 | Wire indicator lights or the caution panel | [[Indicator and Caution Lights]] |

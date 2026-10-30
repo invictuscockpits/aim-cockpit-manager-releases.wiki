@@ -24,6 +24,7 @@
 - [[Cockpit Displays in BMS]]
 
 ## Physical Outputs
+- [[Instruments]]
 - [[Indicator and Caution Lights]]
 
 
