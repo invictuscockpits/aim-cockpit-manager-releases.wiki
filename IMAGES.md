@@ -122,17 +122,17 @@ All files go in `images/` and are referenced as `images/<name>.png`.
 | `mfd-assign-roles.png` | 📷 | ✅ | **2. ASSIGN ROLES** section, dropdown per role | Same dialog |
 | `dcs-monitor-options.png` | 🖥️ | ✅ | DCS Options → System with **AIM Displays** in the Monitors dropdown (recaptured 2026-10-30) | In DCS after applying a layout |
 
-### ATC for DCS
-Drawn off screen inside the released 2.8.0 program on 2026-11-22 (`--run-tool`, its own engine on a spare port, a pretend Nevada mission).
+### Comms for DCS
+Drawn off screen inside the released 2.9.0 program on 2026-11-28 (`--run-tool`, its own engine on a spare port, a pretend Nevada mission). The files keep their atc- names.
 
 | File | Type | Status | What it shows | Capture conditions |
 |---|---|---|---|---|
 | `atc-settings-plugins.png` | 📷 | ✅ | Settings, PLUGINS, with **ADD A PLUGIN…** | No plugin added yet |
-| `atc-add-a-plugin.png` | 📷 | ✅ | The ADD A PLUGIN window listing ATC for DCS with **Install** | The live list on cockpitmanager.com |
-| `atc-plugin-card.png` | 📷 | ✅ | The ATC for DCS card under PLUGINS, marked BETA | After Install |
-| `atc-page-first-look.png` | 📷 | ✅ | The ATC page: engine not running, DCS line not set up | Plugin added, nothing started |
-| `atc-inside-dcs-ready.png` | 📷 | ✅ | INSIDE DCS card, **Connected to this mission** | Line installed, a mission running |
-| `atc-your-voice.png` | 📷 | ✅ | YOUR VOICE card, push-to-talk rows not set | No switch set |
+| `atc-add-a-plugin.png` | 📷 | ✅ | The ADD A PLUGIN window listing Comms for DCS with **Install** | The live list on cockpitmanager.com |
+| `atc-plugin-card.png` | 📷 | ✅ | The Comms for DCS card under PLUGINS, marked BETA | After Install |
+| `atc-page-first-look.png` | 📷 | ✅ | The Comms page: engine not running, DCS lines not set up | Plugin added, nothing started |
+| `atc-inside-dcs-ready.png` | 📷 | ✅ | INSIDE DCS card, **Connected to this mission** | Lines installed, a mission running |
+| `atc-your-voice.png` | 📷 | ✅ | YOUR VOICE card, push-to-talk rows and the hot mic row not set | No switch set |
 | `atc-what-the-tower-sees.png` | 📷 | ✅ | WHAT THE TOWER SEES at Nellis: tower and ATIS frequencies | Engine running, jet at Nellis on 327.000 |
 | `atc-radio.png` | 📷 | ✅ | RADIO card with a typed start-up and taxi at Nellis | Engine running, calls typed |
 

@@ -80,4 +80,4 @@ From manager **1.6.0**, the manager checks the integration at startup and reinst
 
 ---
 
-**Next:** [[Cockpit Displays in DCS]], or [[ATC for DCS]] for a tower that answers your radio calls
+**Next:** [[Cockpit Displays in DCS]], or [[Comms for DCS]] for a tower, an AWACS, a tanker, a crew chief and a carrier that answer your radio calls

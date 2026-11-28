@@ -15,7 +15,7 @@
 ## DCS World
 - [[Set Up DCS]]
 - [[Cockpit Displays in DCS]]
-- [[ATC for DCS (beta)|ATC for DCS]]
+- [[Comms for DCS (beta)|Comms for DCS]]
 
 ## Falcon BMS
 - [[Set Up Falcon BMS]]

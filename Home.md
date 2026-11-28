@@ -35,7 +35,7 @@ Pick your airframe and simulator on the **Home** page first. Everything else fol
 | I want to… | Go to |
 |---|---|
 | Set up DCS World | [[Set Up DCS]] |
-| Talk to a tower in DCS | [[ATC for DCS]] |
+| Talk to the tower, AWACS, tanker, crew chief and carrier in DCS | [[Comms for DCS]] |
 | Set up Falcon BMS | [[Set Up Falcon BMS]] |
 | Put displays on extra monitors | [[Cockpit Displays in DCS]] or [[Cockpit Displays in BMS]] |
 | Set up my VFT5 stick | [[VFT5 Side-Stick]] |
